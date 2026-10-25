@@ -20,14 +20,22 @@ class NewLeadAlertMail extends Mailable
 
     public function build()
     {
-        return $this->subject('🔥 New Student Inquiry: '.$this->lead->name)
+        $name = e($this->lead->name ?? '');
+        $phone = e($this->lead->phone ?? '');
+        $email = e($this->lead->email ?? '');
+        $city = e($this->lead->city ?? '');
+        $message = nl2br(e($this->lead->message ?? ''));
+        $collegeName = e($this->lead->college->name ?? 'General Inquiry');
+
+        return $this->subject('🔥 New Student Inquiry: '.$name)
             ->html("
                         <h3>New Student Admission Inquiry</h3>
-                        <p><strong>Name:</strong> {$this->lead->name}</p>
-                        <p><strong>Phone:</strong> <a href='tel:{$this->lead->phone}'>{$this->lead->phone}</a></p>
-                        <p><strong>Email:</strong> {$this->lead->email}</p>
-                        <p><strong>City:</strong> {$this->lead->city}</p>
-                        <p><strong>Target College:</strong> ".($this->lead->college->name ?? 'General Inquiry')."</p>
+                        <p><strong>Name:</strong> {$name}</p>
+                        <p><strong>Phone:</strong> <a href='tel:{$phone}'>{$phone}</a></p>
+                        <p><strong>Email:</strong> {$email}</p>
+                        <p><strong>City:</strong> {$city}</p>
+                        <p><strong>Target College:</strong> {$collegeName}</p>
+                        <p><strong>Message:</strong> ".($message ?: 'N/A')."</p>
                         <br>
                         <a href='".url('/admin/leads')."' style='background:#F5A623;color:#000;padding:10px 20px;text-decoration:none;border-radius:6px;font-weight:bold;'>Open Leads CRM</a>
                     ");

@@ -7,6 +7,7 @@ use App\Models\City;
 use App\Models\CollegeCourse;
 use App\Models\Lead;
 use App\Models\State;
+use App\Models\SystemSetting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -33,6 +34,7 @@ class LeadController extends Controller
             'state' => ['nullable', 'string', 'max:100'],
 
             'source' => ['nullable', 'string', 'max:100'],
+            'interest' => ['nullable', 'string', 'max:100'],
             'preferred_mode' => ['nullable', 'string', 'max:50'],
             'message' => ['nullable', 'string', 'max:5000'],
 
@@ -94,14 +96,25 @@ class LeadController extends Controller
 
         $validated['source'] = $validated['source'] ?? 'popup_modal';
 
+        if (! empty($validated['interest'])) {
+            $prefix = 'Interest: '.$validated['interest'];
+            $validated['message'] = ! empty($validated['message'])
+                ? $prefix."\n\n".$validated['message']
+                : $prefix;
+        }
+        unset($validated['interest']);
+
         $lead = Lead::create($validated);
 
-        try {
-            Mail::to('admin@growpec.com')->send(new NewLeadAlertMail($lead));
-        } catch (\Throwable $e) {
-            Log::error('Lead mail failed: '.$e->getMessage(), [
-                'lead_id' => $lead->id,
-            ]);
+        if (SystemSetting::get('features.enable_lead_email_alert', '0') === '1') {
+            try {
+                $recipient = SystemSetting::get('general.support_email', 'admin@growpec.com');
+                Mail::to($recipient)->send(new NewLeadAlertMail($lead));
+            } catch (\Throwable $e) {
+                Log::error('Lead mail failed: '.$e->getMessage(), [
+                    'lead_id' => $lead->id,
+                ]);
+            }
         }
 
         return response()->json([

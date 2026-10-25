@@ -85,7 +85,9 @@ Route::middleware(['web', CheckMaintenanceMode::class])->group(function () {
     Route::view('/contact-us', 'pages.contact')->name('contact');
 
     // Lead Capture API
-    Route::post('/lead/submit', [LeadController::class, 'store'])->name('lead.submit');
+    Route::post('/lead/submit', [LeadController::class, 'store'])
+        ->middleware('throttle:10,60')
+        ->name('lead.submit');
 
     // Live Search & Cascading Dropdowns
     Route::get('/api/live-search', [HomeController::class, 'liveSearch'])->name('api.liveSearch');
