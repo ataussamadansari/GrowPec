@@ -61,7 +61,7 @@ class HomeController extends Controller
         |--------------------------------------------------------------------------
         */
         $regularColleges = College::where('college_mode', 'regular')
-            ->where('institution_category', 'university')
+            ->whereRaw('LOWER(institution_category) = ?', ['university'])
             ->where('status', true)
             ->with(['state', 'city'])
             ->select([
@@ -92,7 +92,7 @@ class HomeController extends Controller
         |--------------------------------------------------------------------------
         */
         $onlineColleges = College::where('college_mode', 'online')
-            ->where('institution_category', 'university')
+            ->whereRaw('LOWER(institution_category) = ?', ['university'])
             ->where('status', true)
             ->with(['state', 'city'])
             ->select([
@@ -123,7 +123,7 @@ class HomeController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        $roColleges = College::where('institution_category', '!=', 'university')
+        $roColleges = College::whereRaw('LOWER(COALESCE(institution_category, ?)) != ?', ['university', 'university'])
             ->where('status', true)
             ->with(['state', 'city'])
             ->select([

@@ -59,6 +59,9 @@ class CollegeController extends Controller
         $college = College::where('slug', $slug)
             ->where('status', true)
             ->with([
+                'city',
+                'state',
+
                 // Academic
                 'collegeCourses.course.stream',
                 'collegeCourses.specializationRelation',
@@ -193,10 +196,7 @@ class CollegeController extends Controller
             ->where('status', true)
             ->when(
                 $mode === 'online-regular',
-                fn ($q) => $q->where(function ($sub) {
-                    $sub->whereNull('institution_category')
-                        ->orWhere('institution_category', '!=', 'university');
-                }),
+                fn ($q) => $q->whereRaw('LOWER(COALESCE(institution_category, ?)) != ?', ['university', 'university']),
                 fn ($q) => $q->where('college_mode', $mode)
             )
             ->with(['courses.stream', 'collegeCourses.course', 'city', 'state']);
