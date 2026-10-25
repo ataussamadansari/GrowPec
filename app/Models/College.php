@@ -51,6 +51,7 @@ class College extends Model
         'nirf_year',
         'seo_title',
         'seo_description',
+        'sort_order',
         'is_featured',
         'status',
     ];
@@ -61,6 +62,7 @@ class College extends Model
         'ugc_approved' => 'boolean',
         'is_featured' => 'boolean',
         'status' => 'boolean',
+        'sort_order' => 'integer',
         'rating' => 'float',
         'reviews_count' => 'integer',
     ];
@@ -375,5 +377,13 @@ class College extends Model
     public function isRegular(): bool
     {
         return $this->college_mode === 'regular';
+    }
+
+    /**
+     * Scope for custom managed sequence order.
+     */
+    public function scopeOrdered($query)
+    {
+        return $query->orderBy('sort_order', 'asc')->orderBy('id', 'asc');
     }
 }

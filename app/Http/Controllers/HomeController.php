@@ -79,8 +79,11 @@ class HomeController extends Controller
                 'established_year',
                 'rating',
                 'is_featured',
+                'sort_order',
             ])
             ->orderByDesc('is_featured')
+            ->orderBy('sort_order', 'asc')
+            ->orderBy('id', 'asc')
             ->get();
 
         /*
@@ -107,8 +110,11 @@ class HomeController extends Controller
                 'established_year',
                 'rating',
                 'is_featured',
+                'sort_order',
             ])
             ->orderByDesc('is_featured')
+            ->orderBy('sort_order', 'asc')
+            ->orderBy('id', 'asc')
             ->get();
 
         /*
@@ -135,8 +141,11 @@ class HomeController extends Controller
                 'established_year',
                 'rating',
                 'is_featured',
+                'sort_order',
             ])
             ->orderByDesc('is_featured')
+            ->orderBy('sort_order', 'asc')
+            ->orderBy('id', 'asc')
             ->get();
 
         /*
@@ -264,19 +273,37 @@ class HomeController extends Controller
         if (strlen($term) < 2) {
             return response()->json(['colleges' => [], 'courses' => []]);
         }
-        $colleges = College::where('status', true)->where(function ($q) use ($term) {
-            $q->where('name', 'LIKE', "%{$term}%")->orWhere('city', 'LIKE', "%{$term}%");
-        })
+
+        $colleges = College::where('status', true)
+            ->where(function ($q) use ($term) {
+                $q->where('name', 'LIKE', "%{$term}%")
+                    ->orWhereHas('city', function ($cityQuery) use ($term) {
+                        $cityQuery->where('name', 'LIKE', "%{$term}%");
+                    })
+                    ->orWhereHas('state', function ($stateQuery) use ($term) {
+                        $stateQuery->where('name', 'LIKE', "%{$term}%");
+                    });
+            })
+            ->with(['city:id,name'])
             ->select([
                 'id',
                 'name',
                 'slug',
-                'city',
+                'city_id',
                 'college_mode',
             ])
             ->orderBy('name')
             ->take(5)
-            ->get();
+            ->get()
+            ->map(function ($college) {
+                return [
+                    'id' => $college->id,
+                    'name' => $college->name,
+                    'slug' => $college->slug,
+                    'city' => $college->city?->name ?? 'India',
+                    'college_mode' => $college->college_mode,
+                ];
+            });
 
         $courses = Course::where('name', 'LIKE', "%{$term}%")
             ->select([

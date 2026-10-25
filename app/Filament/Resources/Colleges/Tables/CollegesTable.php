@@ -9,6 +9,7 @@ use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\TextInputColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
@@ -18,6 +19,8 @@ class CollegesTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->reorderable('sort_order')
+            ->defaultSort('sort_order', 'asc')
             ->columns([
                 ImageColumn::make('logo')
                     ->disk('public')
@@ -64,16 +67,11 @@ class CollegesTable
                     ->searchable()
                     ->sortable()
                     ->label('City'),
-                TextColumn::make('rating')
-                    ->badge()
-                    ->color(fn ($state): string => match (true) {
-                        (float) $state >= 4.0 => 'success',
-                        (float) $state >= 3.0 => 'warning',
-                        default => 'danger',
-                    })
-                    ->formatStateUsing(fn ($state): string => '★ '.number_format((float) $state, 1))
+                TextInputColumn::make('sort_order')
+                    ->rules(['required', 'integer', 'min:0'])
                     ->sortable()
-                    ->label('Rating'),
+                    ->label('Order')
+                    ->alignCenter(),
                 TextColumn::make('college_courses_count')
                     ->counts('collegeCourses')
                     ->badge()
@@ -131,7 +129,6 @@ class CollegesTable
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
                 ]),
-            ])
-            ->defaultSort('name', 'asc');
+            ]);
     }
 }

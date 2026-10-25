@@ -104,6 +104,11 @@ class CollegeForm
                                             ->maxLength(255)
                                             ->placeholder('https://www.college.ac.in')
                                             ->label('Official Website'),
+                                        TextInput::make('sort_order')
+                                            ->numeric()
+                                            ->default(0)
+                                            ->label('Sequence / Display Order')
+                                            ->helperText('Lower numbers display first (e.g. 1, 2, 3...)'),
                                         Toggle::make('is_featured')
                                             ->label('Featured on Homepage')
                                             ->default(false),

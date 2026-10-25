@@ -362,11 +362,12 @@ class CollegeController extends Controller
         }
 
         // 12. Dynamic Sorting
-        $sort = $request->input('sort', 'oldest');
+        $sort = $request->input('sort', 'default');
 
         match ($sort) {
             'rating_desc', 'rating' => $query
                 ->orderByDesc('rating')
+                ->orderBy('sort_order', 'asc')
                 ->orderBy('id', 'asc'),
 
             'name_asc' => $query->orderBy('name', 'asc'),
@@ -375,13 +376,17 @@ class CollegeController extends Controller
 
             'established_desc' => $query
                 ->orderByDesc('established_year')
+                ->orderBy('sort_order', 'asc')
                 ->orderBy('id', 'asc'),
 
             'established_asc' => $query
                 ->orderBy('established_year', 'asc')
+                ->orderBy('sort_order', 'asc')
                 ->orderBy('id', 'asc'),
 
-            default => $query->orderBy('id', 'asc'),
+            default => $query
+                ->orderBy('sort_order', 'asc')
+                ->orderBy('id', 'asc'),
         };
 
         $colleges = $query
