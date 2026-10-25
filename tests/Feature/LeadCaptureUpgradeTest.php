@@ -3,6 +3,7 @@
 use App\Mail\NewLeadAlertMail;
 use App\Models\Lead;
 use App\Models\SystemSetting;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 
@@ -96,4 +97,20 @@ test('new lead alert mail escapes user fields against xss injection', function (
         ->and($html)->toContain(e($xssCity))
         ->and($html)->not->toContain('<script>alert("xss")</script>')
         ->and($html)->toContain(e('<b>Bold text</b> & <script>alert("xss")</script>'));
+});
+
+test('counseling modal renders separate success box and omits string course fallbacks', function () {
+    Cache::forget('global_courses_list');
+
+    $response = $this->get(route('home'));
+
+    $response->assertOk();
+    $response->assertSee('id="gpConsultSuccessBox"', false);
+    $response->assertSee('class="d-none"', false);
+    $response->assertSee('id="gpConsultancyForm"', false);
+    $response->assertDontSee('value="MBA"', false);
+    $response->assertDontSee('value="B.Tech"', false);
+    $response->assertSee("successBox.classList.remove('d-none')", false);
+    $response->assertSee("form.classList.add('d-none')", false);
+    $response->assertSee("form.classList.remove('d-none')", false);
 });

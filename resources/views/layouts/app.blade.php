@@ -2218,6 +2218,19 @@
                         </div>
                     </div>
 
+                    <div id="gpConsultSuccessBox" class="d-none">
+                        <div class="gp-consult-success text-center">
+                            <div class="gp-success-icon">
+                                <i class="bi bi-check-lg"></i>
+                            </div>
+                            <h3>Thank You!</h3>
+                            <p id="gpConsultSuccessMessage">Your enquiry has been submitted. Our expert counselor will contact you shortly.</p>
+                            <button type="button" class="gp-success-close" data-bs-dismiss="modal">
+                                Done
+                            </button>
+                        </div>
+                    </div>
+
                     <form method="POST" action="{{ route('lead.submit') }}" id="gpConsultancyForm">
                         @csrf
                         <input type="hidden" name="source" value="consultancy_modal">
@@ -2249,25 +2262,19 @@
                                 </div>
                             </div>
 
-                            {{-- 3. Interested Course (Required) --}}
+                            {{-- 3. Interested Course --}}
                             <div class="col-md-6">
                                 <label for="gpConsultCourse" class="gp-form-label">
-                                    Interested Course <span>*</span>
+                                    Interested Course @if(isset($globalCourses) && $globalCourses->isNotEmpty())<span>*</span>@else<small class="text-muted fw-normal">(Optional)</small>@endif
                                 </label>
                                 <div class="gp-input-wrap">
                                     <i class="bi bi-mortarboard"></i>
-                                    <select name="course_id" id="gpConsultCourse" class="gp-form-control" required>
-                                        <option value="">Select Interested Course *</option>
+                                    <select name="course_id" id="gpConsultCourse" class="gp-form-control" @if(isset($globalCourses) && $globalCourses->isNotEmpty()) required @endif>
+                                        <option value="">{{ (isset($globalCourses) && $globalCourses->isNotEmpty()) ? 'Select Interested Course *' : 'Select Interested Course (Optional)' }}</option>
                                         @if(isset($globalCourses) && $globalCourses->isNotEmpty())
                                             @foreach($globalCourses as $gCourse)
                                                 <option value="{{ $gCourse->id }}">{{ $gCourse->name }}</option>
                                             @endforeach
-                                        @else
-                                            <option value="MBA">MBA / PGDM</option>
-                                            <option value="B.Tech">B.Tech Engineering</option>
-                                            <option value="BCA">BCA / MCA</option>
-                                            <option value="B.Pharm">B.Pharm / D.Pharm</option>
-                                            <option value="BBA">BBA / B.Com</option>
                                         @endif
                                     </select>
                                 </div>
@@ -2396,18 +2403,15 @@
                         throw new Error(data.message || 'Unable to submit your enquiry. Please try again.');
                     }
 
-                    form.innerHTML = `
-                        <div class="gp-consult-success text-center">
-                            <div class="gp-success-icon">
-                                <i class="bi bi-check-lg"></i>
-                            </div>
-                            <h3>Thank You!</h3>
-                            <p>${data.message || 'Your enquiry has been submitted. Our expert counselor will contact you shortly.'}</p>
-                            <button type="button" class="gp-success-close" data-bs-dismiss="modal">
-                                Done
-                            </button>
-                        </div>
-                    `;
+                    const successBox = document.getElementById('gpConsultSuccessBox');
+                    const successMsg = document.getElementById('gpConsultSuccessMessage');
+                    if (successMsg && data.message) {
+                        successMsg.textContent = data.message;
+                    }
+                    if (successBox) {
+                        successBox.classList.remove('d-none');
+                    }
+                    form.classList.add('d-none');
 
                 } catch (error) {
                     if (submitButton) {
@@ -2434,6 +2438,17 @@
             if (modal) {
                 modal.addEventListener('hidden.bs.modal', function () {
                     form.reset();
+                    form.classList.remove('d-none');
+
+                    const successBox = document.getElementById('gpConsultSuccessBox');
+                    if (successBox) {
+                        successBox.classList.add('d-none');
+                    }
+
+                    const errorBox = document.getElementById('gpConsultError');
+                    if (errorBox) {
+                        errorBox.remove();
+                    }
 
                     if (submitButton) {
                         submitButton.disabled = false;
