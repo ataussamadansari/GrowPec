@@ -19,8 +19,8 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        // Share system settings, active center logins, courses, and colleges across all blade templates
-        View::composer('*', function ($view) {
+        // Share system settings, active center logins, courses, and colleges across public views
+        View::composer(['layouts.*', 'home', 'colleges.*', 'pages.*', 'errors.*'], function ($view) {
             $view->with([
                 'siteSettings' => SystemSetting::getAllCached(),
                 'activeCenterLogins' => CenterLogin::getAllCached(),

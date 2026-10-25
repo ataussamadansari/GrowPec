@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 class College extends Model
@@ -80,6 +81,14 @@ class College extends Model
             if (empty($college->slug)) {
                 $college->slug = Str::slug($college->name).'-'.rand(100, 999);
             }
+        });
+
+        static::saved(function () {
+            Cache::forget('global_colleges_list');
+        });
+
+        static::deleted(function () {
+            Cache::forget('global_colleges_list');
         });
 
     }

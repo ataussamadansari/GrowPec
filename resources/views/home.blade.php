@@ -331,23 +331,32 @@
        ========================================================= */
     .admission-search-box {
         position: relative;
-        z-index: 20;
+        z-index: 100;
+    }
+
+    .admission-hero,
+    .admission-hero-section {
+        overflow: visible !important;
+        position: relative;
+        z-index: 10;
     }
 
     .home-live-search-dropdown {
         position: absolute;
-        left: 7px;
-        right: 7px;
-        top: calc(100% + 7px);
-        background: #ffffff;
-        border: 1px solid #e2dcef;
-        border-radius: 14px;
-        box-shadow: 0 18px 42px rgba(46, 30, 107, .16);
-        overflow: hidden;
-        text-align: left;
-        z-index: 50;
-        max-height: 390px;
+        left: 0;
+        right: 0;
+        top: calc(100% + 8px);
+        width: 100%;
+        max-height: 360px;
+        overflow-x: hidden;
         overflow-y: auto;
+        z-index: 9999;
+        margin: 0;
+        background: #ffffff;
+        border: 1px solid #e1d8f2;
+        border-radius: 14px;
+        box-shadow: 0 18px 45px rgba(35, 24, 65, .18), 0 4px 12px rgba(35, 24, 65, .07);
+        text-align: left;
     }
 
     .home-live-search-dropdown .live-search-group-title {
@@ -424,10 +433,40 @@
         font-size: .78rem;
     }
 
-    @media (max-width: 575.98px) {
+    @media (max-width: 767.98px) {
+        .admission-search-box {
+            z-index: 1000;
+        }
+
+        .admission-hero,
+        .admission-hero-section {
+            z-index: 100;
+        }
+
         .home-live-search-dropdown {
-            left: 0;
-            right: 0;
+            top: calc(100% + 6px);
+            max-height: 300px;
+            border-radius: 13px;
+            z-index: 99999;
+        }
+
+        .home-live-search-dropdown .live-search-item {
+            padding: 10px 11px;
+        }
+
+        .home-live-search-dropdown .live-search-name {
+            font-size: .76rem;
+        }
+
+        .home-live-search-dropdown .live-search-meta {
+            font-size: .66rem;
+        }
+    }
+
+    @media (max-width: 380px) {
+        .home-live-search-dropdown {
+            max-height: 280px;
+            border-radius: 12px;
         }
     }
 
@@ -2596,25 +2635,6 @@
             font-size: .8rem;
         }
 
-        .home-live-search-dropdown {
-            left: 0;
-            right: 0;
-            max-height: 300px;
-            border-radius: 11px;
-        }
-
-        .home-live-search-dropdown .live-search-item {
-            padding: 10px 11px;
-        }
-
-        .home-live-search-dropdown .live-search-name {
-            font-size: .76rem;
-        }
-
-        .home-live-search-dropdown .live-search-meta {
-            font-size: .66rem;
-        }
-
         .success-rate {
             flex-wrap: wrap;
             gap: 6px;
@@ -3884,16 +3904,6 @@
         transform: translateY(0);
     }
 
-    /* Live suggestions */
-    .home-live-search-dropdown {
-        left: 0 !important;
-        right: 0 !important;
-        top: calc(100% + 10px) !important;
-        border: 1px solid #e3dcf1 !important;
-        border-radius: 16px !important;
-        box-shadow: 0 20px 45px rgba(46, 30, 107, .15) !important;
-    }
-
     /* Tablet */
     @media (max-width: 991.98px) {
         .admission-search-box {
@@ -3945,12 +3955,6 @@
         .admission-search-btn i {
             margin: 0 !important;
             font-size: .95rem;
-        }
-
-        .home-live-search-dropdown {
-            top: calc(100% + 7px) !important;
-            border-radius: 13px !important;
-            max-height: 290px;
         }
     }
 
@@ -4119,206 +4123,13 @@
     }
 
 
-    /* =========================================================
-   HOME LIVE SEARCH — MOBILE INLINE RESULTS
-   Results stay directly below the search bar and remain
-   visible on the home screen without an inner scroll area.
-   ========================================================= */
-
-    .home-live-search-dropdown {
-        position: absolute !important;
-        z-index: 1000 !important;
-        left: 0 !important;
-        right: 0 !important;
-        top: calc(100% + 8px) !important;
-
-        max-height: none !important;
-        overflow: visible !important;
-
-        border: 1px solid #e3dcf1 !important;
-        border-radius: 14px !important;
-        background: #fff !important;
-        box-shadow: 0 16px 35px rgba(46, 30, 107, .14) !important;
-    }
-
-    .home-live-search-dropdown .search-results-list,
-    .home-live-search-dropdown .live-search-results,
-    .home-live-search-dropdown .results-list {
-        max-height: none !important;
-        overflow: visible !important;
-    }
-
-    @media (max-width: 767.98px) {
-
-        /* Search wrapper must be the positioning reference */
-        .admission-search-box {
-            position: relative !important;
-            z-index: 50 !important;
-        }
-
-        .home-live-search-dropdown {
-            position: absolute !important;
-            left: 0 !important;
-            right: 0 !important;
-            top: calc(100% + 7px) !important;
-
-            width: 100% !important;
-            max-height: none !important;
-            overflow: visible !important;
-
-            border-radius: 14px !important;
-            box-shadow: 0 14px 30px rgba(46, 30, 107, .14) !important;
-        }
-
-        /* Do not create an inner scrolling results box */
-        .home-live-search-dropdown,
-        .home-live-search-dropdown * {
-            scrollbar-width: none;
-        }
-
-        .home-live-search-dropdown::-webkit-scrollbar,
-        .home-live-search-dropdown *::-webkit-scrollbar {
-            display: none;
-        }
-
-        /* Keep each result compact so the first matches are visible
-       immediately below the search field. */
-        .home-live-search-dropdown>div,
-        .home-live-search-dropdown .search-result-item,
-        .home-live-search-dropdown .result-item {
-            max-height: none !important;
-        }
-
-        /* Home hero should allow the dropdown to extend naturally */
-        .hero-section,
-        .hero,
-        .hero-search-section {
-            overflow: visible !important;
-        }
-
-        /* Don't let a parent section clip the live results */
-        .admission-search-box,
-        .admission-search-box form {
-            overflow: visible !important;
-        }
-    }
-
-    @media (max-width: 380px) {
-        .home-live-search-dropdown {
-            top: calc(100% + 6px) !important;
-            border-radius: 12px !important;
-        }
-    }
 
 
-    /* =========================================================
-   HOME LIVE SEARCH — TRUE OVERLAY
-   Search suggestions float over the next home sections.
-   They do NOT push content or create an inner scroll.
-   ========================================================= */
 
-    .admission-search-box {
-        position: relative !important;
-        z-index: 100 !important;
-    }
 
-    .admission-search-inner {
-        position: relative;
-        z-index: 102;
-    }
 
-    /* Make the dropdown a visual overlay */
-    #homeSearchResults.home-live-search-dropdown {
-        position: absolute !important;
-        left: 0 !important;
-        right: 0 !important;
-        top: calc(100% + 8px) !important;
 
-        width: 100% !important;
-        max-height: 360px !important;
 
-        overflow-x: hidden !important;
-        overflow-y: auto !important;
-
-        z-index: 9999 !important;
-        margin: 0 !important;
-
-        background: #fff !important;
-        border: 1px solid #e1d8f2 !important;
-        border-radius: 15px !important;
-
-        box-shadow:
-            0 18px 45px rgba(35, 24, 65, .18),
-            0 4px 12px rgba(35, 24, 65, .07) !important;
-    }
-
-    /* IMPORTANT:
-   Parent sections must not clip the dropdown. */
-    .admission-hero,
-    .admission-hero-section,
-    .hero-section,
-    .hero,
-    .hero-search-section {
-        overflow: visible !important;
-        position: relative;
-        z-index: 10;
-    }
-
-    /* Following sections stay underneath the dropdown */
-    .partner-strip-section,
-    .partner-section,
-    section {
-        position: relative;
-    }
-
-    /* Do not create another scrolling container inside results */
-    #homeSearchResults .search-results-list,
-    #homeSearchResults .live-search-results,
-    #homeSearchResults .results-list {
-        max-height: none !important;
-        overflow: visible !important;
-    }
-
-    /* Mobile */
-    @media (max-width: 767.98px) {
-        .admission-search-box {
-            z-index: 1000 !important;
-        }
-
-        #homeSearchResults.home-live-search-dropdown {
-            top: calc(100% + 6px) !important;
-            left: 0 !important;
-            right: 0 !important;
-            width: 100% !important;
-
-            max-height: 300px !important;
-            overflow-y: auto !important;
-
-            border-radius: 13px !important;
-            z-index: 99999 !important;
-        }
-
-        .admission-hero,
-        .admission-hero-section,
-        .hero-section,
-        .hero,
-        .hero-search-section {
-            overflow: visible !important;
-            z-index: 100 !important;
-        }
-
-        /* Keep the results visually above the following section */
-        .partner-strip-section {
-            z-index: 1 !important;
-        }
-    }
-
-    /* Very small mobile */
-    @media (max-width: 380px) {
-        #homeSearchResults.home-live-search-dropdown {
-            max-height: 280px !important;
-        }
-    }
 
 
     /* =========================================================
@@ -6170,30 +5981,30 @@
      ========================================================= --}}
 <div class="modal fade" id="websiteReviewModal" tabindex="-1" aria-labelledby="websiteReviewModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content overflow-hidden rounded-3xl border-0 shadow-2xl">
-            <div class="modal-header flex items-start justify-between gap-4 bg-gradient-to-r from-slate-950 via-blue-950 to-blue-800 px-5 py-5 sm:px-7">
+        <div class="modal-content overflow-hidden rounded-4 border-0 shadow">
+            <div class="modal-header d-flex align-items-start justify-content-between gap-3 p-4 text-white border-0" style="background: linear-gradient(135deg, #00163F 0%, #001F59 50%, #1e40af 100%) !important;">
                 <div>
-                    <h3 class="modal-title mb-1 text-lg font-extrabold text-white" id="websiteReviewModalLabel">
+                    <h3 class="modal-title mb-1 fs-5 fw-bold text-white" id="websiteReviewModalLabel">
                         <i class="bi bi-star-fill text-warning me-2"></i> Rate & Review GrowPec
                     </h3>
-                    <p class="mb-0 text-sm leading-6 text-blue-100">
+                    <p class="mb-0 small text-light opacity-75">
                         Your honest feedback helps students make confident academic decisions.
                     </p>
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
+                <div class="d-flex align-items-center flex-shrink-0">
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
             </div>
 
-            <form action="{{ route('website.reviews.store') }}" method="POST" id="websiteReviewForm" class="space-y-5 px-5 py-6 sm:px-7">
+            <form action="{{ route('website.reviews.store') }}" method="POST" id="websiteReviewForm" class="p-4">
                 @csrf
                 {{-- Anti-Spam Honeypot Field --}}
                 <input type="text" name="website_hp" id="website_hp" style="display:none !important; position:absolute !important; left:-9999px !important;" tabindex="-1" autocomplete="off">
 
                 @if($errors->hasAny(['reviewer_name', 'email', 'rating', 'review', 'website_hp']))
-                    <div class="rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs text-red-700">
-                        <strong class="font-bold">Please correct the following:</strong>
-                        <ul class="mt-1 list-inside list-disc">
+                    <div class="alert alert-danger py-2 px-3 small mb-3">
+                        <strong class="fw-bold">Please correct the following:</strong>
+                        <ul class="mt-1 mb-0 ps-3">
                             @foreach ($errors->all() as $error)
                                 <li>{{ $error }}</li>
                             @endforeach
@@ -6202,8 +6013,8 @@
                 @endif
 
                 {{-- Interactive Star Rating Selector --}}
-                <div class="text-center">
-                    <label class="mb-3 block text-sm font-bold text-slate-800">How would you rate your overall experience? <span class="text-red-600">*</span></label>
+                <div class="text-center mb-4">
+                    <label class="form-label d-block fw-bold text-dark mb-2">How would you rate your overall experience? <span class="text-danger">*</span></label>
                     <div class="gp-star-picker" id="starRatingGroup" role="radiogroup" aria-label="Rating Stars">
                         @for($star = 1; $star <= 5; $star++)
                         <span class="gp-star-item active" data-star="{{ $star }}" role="radio" aria-checked="{{ $star == 5 ? 'true' : 'false' }}" tabindex="0" title="{{ $star }} Stars">
@@ -6212,23 +6023,23 @@
                         @endfor
                         <input type="hidden" name="rating" id="selectedRatingInput" value="5" required>
                     </div>
-                    <div id="starRatingText" class="mt-2 text-sm font-extrabold text-amber-700">★★★★★ Outstanding (5/5)</div>
+                    <div id="starRatingText" class="mt-2 small fw-bold text-warning" style="color: #b45309 !important;">★★★★★ Outstanding (5/5)</div>
                 </div>
 
-                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                        <label for="reviewer_name" class="mb-1.5 block text-sm font-bold text-slate-800">Your full name <span class="text-red-600">*</span></label>
-                        <input type="text" name="reviewer_name" id="reviewer_name" class="gp-form-input" placeholder="e.g. Rahul Sharma" minlength="2" maxlength="100" autocomplete="name" required>
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-sm-6">
+                        <label for="reviewer_name" class="form-label fw-bold text-dark mb-1">Your full name <span class="text-danger">*</span></label>
+                        <input type="text" name="reviewer_name" id="reviewer_name" class="form-control gp-form-input" placeholder="e.g. Rahul Sharma" minlength="2" maxlength="100" autocomplete="name" required>
                     </div>
-                    <div>
-                        <label for="email" class="mb-1.5 block text-sm font-bold text-slate-800">Your email address <span class="text-red-600">*</span></label>
-                        <input type="email" name="email" id="email" class="gp-form-input" placeholder="e.g. rahul@example.com" maxlength="150" autocomplete="email" required>
+                    <div class="col-12 col-sm-6">
+                        <label for="email" class="form-label fw-bold text-dark mb-1">Your email address <span class="text-danger">*</span></label>
+                        <input type="email" name="email" id="email" class="form-control gp-form-input" placeholder="e.g. rahul@example.com" maxlength="150" autocomplete="email" required>
                     </div>
                 </div>
 
-                <div class="flex items-start gap-2 text-xs leading-5 text-slate-500">
-                    <i class="bi bi-shield-lock-fill mt-0.5 text-emerald-600" aria-hidden="true"></i>
-                    <span><strong class="font-bold text-slate-700">Privacy promise:</strong> your email address is kept confidential and is never published.</span>
+                <div class="d-flex align-items-start gap-2 small text-muted mb-3">
+                    <i class="bi bi-shield-lock-fill text-success" aria-hidden="true"></i>
+                    <span><strong class="text-dark">Privacy promise:</strong> your email address is kept confidential and is never published.</span>
                 </div>
 
                 <!--<div>-->
@@ -6236,20 +6047,20 @@
                 <!--    <input type="text" name="title" id="review_title" class="gp-form-input" placeholder="e.g. Helpful counseling and clear information" maxlength="150">-->
                 <!--</div>-->
 
-                <div>
-                    <div class="mb-1.5 flex items-center justify-between gap-3">
-                        <label for="review_body" class="block text-sm font-bold text-slate-800">Detailed feedback <span class="text-red-600">*</span></label>
-                        <span class="shrink-0 text-xs font-medium text-slate-500" id="reviewCharCounter">0 / 1500 chars (min 15)</span>
+                <div class="mb-3">
+                    <div class="d-flex align-items-center justify-content-between mb-1">
+                        <label for="review_body" class="form-label fw-bold text-dark mb-0">Detailed feedback <span class="text-danger">*</span></label>
+                        <span class="small text-muted flex-shrink-0" id="reviewCharCounter">0 / 1500 chars (min 15)</span>
                     </div>
-                    <textarea name="review" id="review_body" rows="4" class="gp-form-input resize-y" placeholder="Tell us about your college search, course information, or admission guidance experience..." minlength="15" maxlength="1500" required></textarea>
+                    <textarea name="review" id="review_body" rows="4" class="form-control gp-form-input" placeholder="Tell us about your college search, course information, or admission guidance experience..." minlength="15" maxlength="1500" required></textarea>
                 </div>
 
-                <div class="flex items-start gap-2.5 rounded-xl border border-sky-200 bg-sky-50 px-3.5 py-3 text-xs leading-5 text-sky-800">
-                    <i class="bi bi-info-circle-fill mt-0.5 shrink-0" aria-hidden="true"></i>
+                <div class="alert alert-info d-flex align-items-start gap-2 py-2 px-3 small mb-4">
+                    <i class="bi bi-info-circle-fill flex-shrink-0 mt-1" aria-hidden="true"></i>
                     <span>Every review is moderated by our team before it appears publicly.</span>
                 </div>
 
-                <button type="submit" class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-950 to-blue-800 px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-blue-950/15 transition hover:from-blue-900 hover:to-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-200">
+                <button type="submit" class="btn btn-primary w-100 py-3 fw-bold d-flex align-items-center justify-content-center gap-2 rounded-3 shadow-sm" style="background: linear-gradient(135deg, #001F59 0%, #1e40af 100%); border: none;">
                     <i class="bi bi-send-fill" aria-hidden="true"></i> Submit review for moderation
                 </button>
             </form>
