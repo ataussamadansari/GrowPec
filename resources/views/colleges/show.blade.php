@@ -2857,9 +2857,7 @@
                 $courseDuration = $baseCourse->duration ?? $courseModel?->duration ?? 'N/A';
                 $courseEligibility = $baseCourse->eligibility ?? '10+2 or Equivalent';
 
-                $courseType = $courseModel?->type
-                ?? $courseModel?->course_type
-                ?? 'Degree';
+                $courseType = $courseModel?->degree_type ?? 'Degree';
 
                 /*
                 * Entrance exams are stored at COLLEGE level in the current schema,
@@ -3337,7 +3335,7 @@
                             <strong class="d-block" style="color:var(--green-dk);">Want to check your EMI eligibility for this university?</strong>
                             <span class="text-muted small">Our academic counselors provide instant eligibility and loan assistance for free.</span>
                         </div>
-                        <button type="button" class="btn btn-sm btn-success px-3 fw-bold" onclick="document.getElementById('cEnquiryForm')?.scrollIntoView({behavior:'smooth'})">
+                        <button type="button" class="btn btn-sm btn-success px-3 fw-bold" onclick="document.getElementById('admissionForm')?.scrollIntoView({behavior:'smooth'})">
                             Check EMI Eligibility
                         </button>
                     </div>

@@ -1260,7 +1260,7 @@
                         <!-- Stats Badge Pills -->
                         <div class="d-flex flex-wrap gap-2 mb-4">
                             <div class="badge-pill-item">
-                                <i class="bi bi-bar-chart-line text-muted me-1"></i> Total Course: {{ $college->courses->count() ?: 34 }}
+                                <i class="bi bi-bar-chart-line text-muted me-1"></i> Total Course: {{ $college->collegeCourses->count() }}
                             </div>
                             @if($college->established_year)
                             <div class="badge-pill-item">

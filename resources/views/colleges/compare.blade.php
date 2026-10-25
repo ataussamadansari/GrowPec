@@ -267,7 +267,7 @@
                                         @if($col->accreditations->count() > 0)
                                             @foreach($col->accreditations->take(2) as $acc)
                                                 <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-200">
-                                                    {{ $acc->body_name }} {{ $acc->grade ? '(' . $acc->grade . ')' : '' }}
+                                                    {{ $acc->authority ?: $acc->accreditation }} {{ $acc->grade ? '(' . $acc->grade . ')' : '' }}
                                                 </span>
                                             @endforeach
                                         @endif
@@ -405,7 +405,7 @@
                             </td>
                             @foreach($selectedColleges as $col)
                                 @php
-                                    $highestPackage = $col->placementStats->first()?->highest_package ?: $col->highest_package;
+                                    $highestPackage = $col->highest_package ?: ($col->placementStats->firstWhere('label', 'Highest Package')?->value ?? $col->placementStats->first(fn ($s) => stripos($s->label, 'highest') !== false)?->value ?? $col->placementStats->first()?->value);
                                 @endphp
                                 <td class="px-5 py-4 border-r border-slate-100 last:border-r-0 align-middle">
                                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
@@ -422,7 +422,7 @@
                             </td>
                             @foreach($selectedColleges as $col)
                                 @php
-                                    $avgPackage = $col->placementStats->first()?->average_package ?: $col->average_package;
+                                    $avgPackage = $col->average_package ?: ($col->placementStats->firstWhere('label', 'Average Package')?->value ?? $col->placementStats->first(fn ($s) => stripos($s->label, 'average') !== false)?->value ?? $col->placementStats->first()?->value);
                                 @endphp
                                 <td class="px-5 py-4 border-r border-slate-100 last:border-r-0 font-bold text-slate-800 text-sm align-middle">
                                     {{ $avgPackage ?: '₹4.50 LPA - ₹6.50 LPA' }}

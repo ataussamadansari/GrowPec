@@ -1,8 +1,10 @@
 <?php
 
 use App\Models\College;
+use App\Models\CollegeAccreditation;
 use App\Models\CollegeCourse;
 use App\Models\CollegeFacility;
+use App\Models\CollegePlacementStat;
 use App\Models\Course;
 use App\Models\Stream;
 
@@ -137,4 +139,60 @@ test('compare page displays accreditations, facilities, and fee highlights', fun
     $response->assertSee('₹150,000');
     $response->assertSee('Olympic Sports Complex');
     $response->assertSee('B.Tech Computer Science');
+});
+
+test('compare page renders accreditation authority or accreditation and placement packages', function () {
+    $col1 = makeCompareCollege([
+        'name' => 'Accredited University',
+        'slug' => 'accredited-univ',
+        'highest_package' => '₹45.00 LPA',
+        'average_package' => '₹12.00 LPA',
+    ]);
+    $col2 = makeCompareCollege([
+        'name' => 'Placement Stat College',
+        'slug' => 'placement-stat-col',
+        'highest_package' => null,
+        'average_package' => null,
+    ]);
+
+    CollegeAccreditation::create([
+        'college_id' => $col1->id,
+        'authority' => 'AICTE',
+        'grade' => 'A+',
+        'status' => true,
+    ]);
+
+    CollegeAccreditation::create([
+        'college_id' => $col2->id,
+        'authority' => null,
+        'accreditation' => 'NBA',
+        'grade' => null,
+        'status' => true,
+    ]);
+
+    CollegePlacementStat::create([
+        'college_id' => $col2->id,
+        'label' => 'Highest Package',
+        'value' => '₹32.00 LPA',
+        'status' => true,
+    ]);
+
+    CollegePlacementStat::create([
+        'college_id' => $col2->id,
+        'label' => 'Average Package',
+        'value' => '₹8.50 LPA',
+        'status' => true,
+    ]);
+
+    $response = $this->get(route('colleges.compare', [
+        'colleges' => 'accredited-univ,placement-stat-col',
+    ]));
+
+    $response->assertStatus(200);
+    $response->assertSee('AICTE (A+)');
+    $response->assertSee('NBA');
+    $response->assertSee('₹45.00 LPA');
+    $response->assertSee('₹12.00 LPA');
+    $response->assertSee('₹32.00 LPA');
+    $response->assertSee('₹8.50 LPA');
 });
