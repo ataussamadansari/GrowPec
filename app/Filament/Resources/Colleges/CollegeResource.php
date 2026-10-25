@@ -6,6 +6,7 @@ use App\Filament\Resources\Colleges\Pages\CreateCollege;
 use App\Filament\Resources\Colleges\Pages\EditCollege;
 use App\Filament\Resources\Colleges\Pages\ListColleges;
 use App\Filament\Resources\Colleges\RelationManagers\AccreditationsRelationManager;
+use App\Filament\Resources\Colleges\RelationManagers\AdmissionSectionsRelationManager;
 use App\Filament\Resources\Colleges\RelationManagers\CareerOutcomesRelationManager;
 use App\Filament\Resources\Colleges\RelationManagers\CollegeCoursesRelationManager;
 use App\Filament\Resources\Colleges\RelationManagers\CollegeFacilitiesRelationManager;
@@ -60,6 +61,7 @@ class CollegeResource extends Resource
             RecruitersRelationManager::class,
             CareerOutcomesRelationManager::class,
             ScholarshipsRelationManager::class,
+            AdmissionSectionsRelationManager::class,
             CollegeFaqsRelationManager::class,
             GalleryRelationManager::class,
         ];

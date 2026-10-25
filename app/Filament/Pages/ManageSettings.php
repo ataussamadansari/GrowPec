@@ -56,6 +56,7 @@ class ManageSettings extends Page
             'general_whatsapp_number' => $settings['general.whatsapp_number'] ?? '',
             'features_enable_floating_whatsapp' => (bool) ($settings['features.enable_floating_whatsapp'] ?? true),
             'features_enable_lead_email_alert' => (bool) ($settings['features.enable_lead_email_alert'] ?? false),
+            'features_maintenance_mode' => (string) ($settings['features.maintenance_mode'] ?? '0') === '1',
             'social_facebook' => $settings['social.facebook'] ?? '',
             'social_instagram' => $settings['social.instagram'] ?? '',
             'social_linkedin' => $settings['social.linkedin'] ?? '',
@@ -117,6 +118,9 @@ class ManageSettings extends Page
                                             ->default(true),
                                         Toggle::make('features_enable_lead_email_alert')
                                             ->label('Send Instant Email Alerts for Incoming Leads')
+                                            ->default(false),
+                                        Toggle::make('features_maintenance_mode')
+                                            ->label('Enable Website Maintenance Mode (503)')
                                             ->default(false),
                                     ]),
                             ]),
@@ -196,6 +200,7 @@ class ManageSettings extends Page
             'general_whatsapp_number' => ['key' => 'general.whatsapp_number', 'group' => 'general', 'type' => 'string'],
             'features_enable_floating_whatsapp' => ['key' => 'features.enable_floating_whatsapp', 'group' => 'features', 'type' => 'boolean'],
             'features_enable_lead_email_alert' => ['key' => 'features.enable_lead_email_alert', 'group' => 'features', 'type' => 'boolean'],
+            'features_maintenance_mode' => ['key' => 'features.maintenance_mode', 'group' => 'features', 'type' => 'boolean'],
             'social_facebook' => ['key' => 'social.facebook', 'group' => 'social', 'type' => 'string'],
             'social_instagram' => ['key' => 'social.instagram', 'group' => 'social', 'type' => 'string'],
             'social_linkedin' => ['key' => 'social.linkedin', 'group' => 'social', 'type' => 'string'],
