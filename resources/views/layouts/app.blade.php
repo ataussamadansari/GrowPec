@@ -569,242 +569,101 @@
            GrowPEC Premium Footer
            ========================================================= */
 
+        /* =========================================================
+           GROWPEC SCENIC HORIZON FOOTER (MINIMALIST LIGHT + HILLS)
+           ========================================================= */
+
         .gp-footer {
             position: relative;
-            background:
-                radial-gradient(circle at 85% 15%, rgba(105, 69, 165, 0.22), transparent 28%),
-                radial-gradient(circle at 10% 80%, rgba(245, 166, 35, 0.08), transparent 25%),
-                #001633;
-            color: #A7A3B8;
-            padding: 70px 0 0;
+            background: linear-gradient(
+                180deg,
+                #F5F7FA 0%,
+                #F4F6F9 44%,
+                #D9EFFD 58%,
+                #9ADCF9 72%,
+                #5EC4F5 88%,
+                #4BB7EE 100%
+            );
+            color: #475569;
+            padding: 72px 0 0;
             overflow: hidden;
+            border-top: 1px solid #E6ECF2;
         }
 
-        .gp-footer::before {
-            content: "";
-            position: absolute;
-            width: 320px;
-            height: 320px;
-            top: -180px;
-            right: -100px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.025);
-            pointer-events: none;
-        }
-
-        .gp-footer::after {
-            content: "";
-            position: absolute;
-            width: 220px;
-            height: 220px;
-            bottom: -120px;
-            left: -80px;
-            border-radius: 50%;
-            background: rgba(245, 166, 35, 0.035);
-            pointer-events: none;
-        }
-
-        .gp-footer-cta {
+        .gp-footer-main {
             position: relative;
-            z-index: 1;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 30px;
-            padding: 30px 34px;
-            margin-bottom: 60px;
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            border-radius: 18px;
-            background: linear-gradient(135deg, rgba(46, 30, 107, 0.95), rgba(70, 45, 125, 0.82));
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
-        }
-
-        .gp-footer-cta-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            font-size: 0.72rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            color: var(--accent-gold);
-            margin-bottom: 8px;
-        }
-
-        .gp-footer-cta h3 {
-            color: #fff;
-            font-size: 1.45rem;
-            font-weight: 800;
-            margin: 0 0 7px;
-        }
-
-        .gp-footer-cta p {
-            color: rgba(255, 255, 255, 0.7);
-            margin: 0;
-            font-size: 0.88rem;
-        }
-
-        .gp-footer-cta-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: var(--accent-gold);
-            color: #15100a;
-            text-decoration: none;
-            font-size: 0.88rem;
-            font-weight: 800;
-            padding: 12px 19px;
-            border-radius: 9px;
-            transition: all 0.25s ease;
-        }
-
-        .gp-footer-cta-btn:hover {
-            background: #fff;
-            color: var(--primary-purple);
-            transform: translateY(-2px);
-        }
-
-        .gp-footer-cta-btn i {
-            transition: transform 0.25s ease;
-        }
-
-        .gp-footer-cta-btn:hover i {
-            transform: translateX(4px);
+            z-index: 4;
         }
 
         .gp-footer-brand {
-            display: block;
-            width: fit-content;
-            max-width: 100%;
-            margin-bottom: 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            margin-bottom: 14px;
         }
 
         .gp-footer-logo {
             display: block;
-            width: min(100%, 320px);
-            max-width: 100%;
-            height: auto;
-            max-height: 118px;
+            width: auto;
+            max-width: 175px;
+            max-height: 54px;
             object-fit: contain;
-            background: #fff;
-            padding: 8px 12px;
-            border-radius: 9px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.22);
-            transition: transform 0.25s ease;
+            mix-blend-mode: multiply;
+            transition: transform 0.22s ease;
         }
 
         .gp-footer-logo:hover {
-            transform: translateY(-2px);
+            transform: translateY(-1px);
         }
 
         .gp-footer-description {
-            width: 100%;
-            max-width: 390px;
-            min-width: 0;
-            color: #9691A8;
+            max-width: 320px;
+            color: #475569;
             font-size: 0.86rem;
-            line-height: 1.8;
+            line-height: 1.65;
             margin-bottom: 22px;
-            overflow-wrap: anywhere;
         }
 
         .gp-footer-description strong {
-            color: #D9D5E4;
-        }
-
-        .gp-footer-contact {
-            display: flex;
-            flex-direction: column;
-            gap: 11px;
-            font-size: 0.82rem;
-        }
-
-        .gp-footer-contact>div {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-        }
-
-        .gp-footer-contact>div>span:last-child,
-        .gp-footer-contact>div>a,
-        .gp-footer-contact>div>div {
-            min-width: 0;
-            overflow-wrap: anywhere;
-        }
-
-        .gp-contact-details {
-            flex: 1 1 auto;
-            min-width: 0;
-        }
-
-        .gp-contact-icon {
-            width: 28px;
-            height: 28px;
-            flex: 0 0 28px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 7px;
-            background: rgba(245, 166, 35, 0.09);
-            color: var(--accent-gold);
-            font-size: 0.78rem;
-        }
-
-        .gp-footer-contact a {
-            color: #B8B3C7;
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        .gp-footer-contact a:hover {
-            color: var(--accent-gold);
+            color: #0F172A;
+            font-weight: 700;
         }
 
         .gp-social-links {
             display: flex;
-            gap: 9px;
-            margin-top: 23px;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+            margin-top: 6px;
         }
 
         .gp-social-links a {
-            width: 36px;
-            height: 36px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            border-radius: 9px;
-            color: #C6C1D2;
-            background: rgba(255, 255, 255, 0.055);
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            color: #1E293B;
+            background: transparent;
+            font-size: 1.05rem;
             text-decoration: none;
-            transition: all 0.25s ease;
+            transition: color 0.2s ease, transform 0.2s ease, background 0.2s ease;
         }
 
         .gp-social-links a:hover {
-            background: var(--accent-gold);
-            border-color: var(--accent-gold);
-            color: #15100a;
-            transform: translateY(-3px);
+            color: #002B67;
+            background: rgba(0, 43, 103, 0.07);
+            transform: translateY(-2px);
         }
 
         .gp-footer-heading {
-            position: relative;
-            color: #fff;
-            font-size: 0.88rem;
-            font-weight: 800;
-            margin: 4px 0 20px;
-            padding-bottom: 11px;
-        }
-
-        .gp-footer-heading::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 28px;
-            height: 2px;
-            border-radius: 2px;
-            background: var(--accent-gold);
+            color: #0F172A;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin: 0 0 16px;
         }
 
         .gp-footer-links {
@@ -813,208 +672,175 @@
             margin: 0;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
         }
 
         .gp-footer-links li {
             margin: 0;
         }
 
-        .gp-footer-links a {
+        .gp-footer-links a,
+        .gp-footer-links button {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            color: #9D98AE;
-            font-size: 0.82rem;
+            gap: 5px;
+            background: transparent;
+            border: 0;
+            padding: 0;
+            color: #64748B;
+            font-size: 0.83rem;
+            font-weight: 500;
             text-decoration: none;
-            transition: all 0.22s ease;
+            text-align: left;
+            cursor: pointer;
+            transition: color 0.2s ease, transform 0.2s ease;
         }
 
-        .gp-footer-links a i {
-            font-size: 0.62rem;
-            color: var(--accent-gold);
-            transition: transform 0.22s ease;
-        }
-
-        .gp-footer-links a:hover {
-            color: #fff;
-            transform: translateX(3px);
-        }
-
-        .gp-footer-links a:hover i {
+        .gp-footer-links a:hover,
+        .gp-footer-links button:hover {
+            color: #0F172A;
             transform: translateX(2px);
         }
 
-        .gp-footer-support-text {
-            color: #9691A8;
-            font-size: 0.82rem;
-            line-height: 1.75;
-            margin-bottom: 18px;
-        }
-
-        .gp-footer-call {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            padding: 12px;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.045);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            color: #fff;
-            text-decoration: none;
-            transition: all 0.25s ease;
-        }
-
-        .gp-footer-call:hover {
-            background: rgba(245, 166, 35, 0.09);
-            border-color: rgba(245, 166, 35, 0.25);
-            transform: translateY(-2px);
-        }
-
-        .gp-footer-call-icon {
-            width: 35px;
-            height: 35px;
-            flex: 0 0 35px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(245, 166, 35, 0.13);
-            color: var(--accent-gold);
-            border-radius: 8px;
-        }
-
-        .gp-footer-call span:nth-child(2) {
+        .gp-footer-contact-item {
             display: flex;
             flex-direction: column;
-            flex: 1;
+            gap: 1px;
+            margin-bottom: 10px;
+            font-size: 0.8rem;
+            line-height: 1.45;
         }
 
-        .gp-footer-call small {
-            color: #8E899F;
-            font-size: 0.66rem;
-            margin-bottom: 2px;
+        .gp-footer-contact-item:last-child {
+            margin-bottom: 0;
         }
 
-        .gp-footer-call strong {
-            color: #fff;
-            font-size: 0.78rem;
-        }
-
-        .gp-footer-call>i {
-            color: #777186;
-            font-size: 0.78rem;
-            transition: transform 0.2s ease;
-        }
-
-        .gp-footer-call:hover>i {
-            color: var(--accent-gold);
-            transform: translate(2px, -2px);
-        }
-
-        .gp-footer-verified {
+        .gp-footer-contact-label {
             display: flex;
-            align-items: center;
-            gap: 7px;
-            margin-top: 13px;
-            color: #777287;
-            font-size: 0.72rem;
-        }
-
-        .gp-footer-verified i {
-            color: #008A43;
-        }
-
-        .gp-footer-bottom {
-            position: relative;
-            z-index: 1;
-            display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 20px;
-            margin-top: 55px;
-            padding: 21px 0;
-            border-top: 1px solid rgba(255, 255, 255, 0.07);
-            color: #716C80;
-            font-size: 0.73rem;
+            gap: 4px 8px;
+            color: #0F172A;
+            font-size: 0.72rem;
+            font-weight: 700;
         }
 
-        .gp-footer-bottom strong {
-            color: #9D98AE;
-        }
-
-        .gp-footer-bottom-links {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .gp-footer-bottom-links a {
-            color: #716C80;
+        .gp-footer-contact-val {
+            color: #64748B;
             text-decoration: none;
+            overflow-wrap: anywhere;
             transition: color 0.2s ease;
         }
 
-        .gp-footer-bottom-links a:hover {
-            color: var(--accent-gold);
+        .gp-footer-contact-val:hover {
+            color: #002B67;
         }
 
-        .gp-footer-bottom-links span {
-            color: #4F4A5B;
+        .gp-footer-map-pill {
+            color: #008A43 !important;
+            font-size: 0.69rem;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .gp-footer-map-pill:hover {
+            text-decoration: underline;
+        }
+
+        .gp-footer-center-copy {
+            position: relative;
+            z-index: 4;
+            text-align: center;
+            margin: 52px 0 12px;
+            color: #475569;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Scenic Sky + Oversized White Brand + Photorealistic Rolling Hills */
+        .gp-footer-horizon {
+            position: relative;
+            width: 100%;
+            height: clamp(195px, 24vw, 345px);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            overflow: visible;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .gp-footer-horizon::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 42% 36% at 14% 55%, rgba(255, 255, 255, 0.34), transparent 70%),
+                radial-gradient(ellipse 38% 34% at 88% 48%, rgba(255, 255, 255, 0.30), transparent 70%);
+            z-index: 1;
+        }
+
+        .gp-footer-giant-word {
+            position: relative;
+            z-index: 2;
+            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+            font-size: clamp(4.6rem, 19vw, 16.5rem);
+            font-weight: 800;
+            letter-spacing: -0.055em;
+            line-height: 0.78;
+            color: #FFFFFF;
+            text-transform: lowercase;
+            margin: 0;
+            padding-bottom: clamp(58px, 8.8vw, 126px);
+            text-shadow: 0 8px 28px rgba(30, 125, 195, 0.14);
+        }
+
+        .gp-footer-hills-fg {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: clamp(95px, 12.2vw, 175px);
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            z-index: 3;
         }
 
         @media (max-width: 767.98px) {
             .gp-footer {
-                padding-top: 45px;
-            }
-
-            .gp-footer-brand {
-                width: 100%;
+                padding-top: 48px;
             }
 
             .gp-footer-logo {
-                width: min(100%, 300px);
-                max-height: 112px;
+                max-width: 155px;
+                max-height: 48px;
             }
 
             .gp-footer-description {
-                max-width: 520px;
-                font-size: .84rem;
-                line-height: 1.7;
+                max-width: 100%;
+                font-size: 0.83rem;
             }
 
-            .gp-footer-cta {
-                flex-direction: column;
-                align-items: flex-start;
-                padding: 24px;
-                margin-bottom: 45px;
+            .gp-footer-center-copy {
+                margin: 34px 0 8px;
+                font-size: 0.76rem;
             }
 
-            .gp-footer-cta h3 {
-                font-size: 1.2rem;
+            .gp-footer-horizon {
+                height: clamp(145px, 30vw, 210px);
             }
 
-            .gp-footer-cta p {
-                line-height: 1.6;
+            .gp-footer-giant-word {
+                font-size: clamp(3.8rem, 20.5vw, 6.8rem);
+                padding-bottom: clamp(48px, 12vw, 76px);
             }
 
-            .gp-footer-cta-action {
-                width: 100%;
-            }
-
-            .gp-footer-cta-btn {
-                width: 100%;
-                justify-content: center;
-            }
-
-            .gp-footer-bottom {
-                flex-direction: column;
-                text-align: center;
-                margin-top: 40px;
-            }
-
-            .gp-footer-bottom-links {
-                justify-content: center;
-                flex-wrap: wrap;
+            .gp-footer-hills-fg {
+                height: clamp(78px, 18vw, 115px);
             }
         }
 
@@ -1072,21 +898,6 @@
             .container {
                 padding-left: 14px;
                 padding-right: 14px;
-            }
-
-            .gp-footer-logo {
-                width: min(100%, 280px);
-                max-height: 104px;
-                padding: 7px 10px;
-            }
-
-            .gp-footer-description {
-                font-size: .8rem;
-                line-height: 1.65;
-            }
-
-            .gp-footer-contact {
-                font-size: .78rem;
             }
         }
 
@@ -1160,51 +971,66 @@
             background: #002B67 !important;
         }
 
-        .gp-footer {
-            background:
-                radial-gradient(circle at 85% 15%, rgba(0, 138, 67, .18), transparent 28%),
-                radial-gradient(circle at 10% 80%, rgba(217, 164, 0, .09), transparent 25%),
-                #001633 !important;
+        /* Floating WhatsApp Quick Guidance CTA */
+        .gp-floating-whatsapp {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 1040;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #25D366;
+            color: #ffffff !important;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.65rem;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+            transition: all 0.25s ease;
+            text-decoration: none;
         }
 
-        .gp-footer-cta {
-            background: linear-gradient(135deg, #002B67, #064B35) !important;
+        .gp-floating-whatsapp:hover {
+            transform: scale(1.08) translateY(-2px);
+            background: #20BA5A;
+            box-shadow: 0 12px 28px rgba(37, 211, 102, 0.6);
+            color: #ffffff !important;
         }
 
-        .gp-footer-cta-badge,
-        .gp-footer-links a i,
-        .gp-footer-heading::after {
-            color: #D9A400 !important;
+        .gp-floating-whatsapp-tooltip {
+            position: absolute;
+            left: 62px;
+            background: #001B45;
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 8px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(-6px);
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
         }
 
-        .gp-footer-heading::after {
-            background: #D9A400 !important;
+        .gp-floating-whatsapp:hover .gp-floating-whatsapp-tooltip {
+            opacity: 1;
+            transform: translateX(0);
         }
 
-        .gp-footer-cta-btn {
-            background: #D9A400 !important;
-            color: #101A12 !important;
-        }
-
-        .gp-footer-cta-btn:hover {
-            color: #002B67 !important;
-            background: #fff !important;
-        }
-
-        .gp-contact-icon,
-        .gp-footer-call-icon {
-            background: rgba(217, 164, 0, .10) !important;
-            color: #D9A400 !important;
-        }
-
-        .gp-social-links a:hover {
-            background: #D9A400 !important;
-            border-color: #D9A400 !important;
-            color: #101A12 !important;
-        }
-
-        .gp-footer-verified i {
-            color: #008A43 !important;
+        @media (max-width: 767.98px) {
+            .gp-floating-whatsapp {
+                bottom: 18px;
+                left: 18px;
+                width: 46px;
+                height: 46px;
+                font-size: 1.45rem;
+            }
+            .gp-floating-whatsapp-tooltip {
+                display: none;
+            }
         }
     </style>
     @stack('styles')
@@ -1230,7 +1056,7 @@
                     @endphp
                     @if(!empty($topPhones))
                         @if(count($topPhones) === 1)
-                            <a href="tel:{{ $topPhones[0]['number'] }}" class="gp-topbar-phone">
+                            <a href="tel:{{ preg_replace('/[^0-9+]/', '', $topPhones[0]['number']) }}" class="gp-topbar-phone">
                                 <i class="bi bi-telephone-fill"></i>
                                 {{ $topPhones[0]['number'] }}
                             </a>
@@ -1245,7 +1071,7 @@
                                     <li class="dropdown-header text-uppercase fw-bold text-muted py-1" style="font-size: 0.68rem; letter-spacing: 0.5px;">Support Helplines</li>
                                     @foreach($topPhones as $phone)
                                         <li>
-                                            <a class="dropdown-item d-flex align-items-center justify-content-between gap-3 py-1.5 px-3" href="tel:{{ $phone['number'] }}">
+                                            <a class="dropdown-item d-flex align-items-center justify-content-between gap-3 py-1.5 px-3" href="tel:{{ preg_replace('/[^0-9+]/', '', $phone['number']) }}">
                                                 <span class="text-secondary small">{{ $phone['title'] }}:</span>
                                                 <strong class="text-dark">{{ $phone['number'] }}</strong>
                                             </a>
@@ -1306,12 +1132,14 @@
                             </a>
                         </li>
 
+                        @if((string) ($siteSettings['features.enable_online_colleges'] ?? '1') === '1')
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('colleges.online') ? 'active' : '' }}"
                                 href="{{ route('colleges.online') }}">
                                 <span>Online/Distance Universities</span>
                             </a>
                         </li>
+                        @endif
 
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}"
@@ -1365,319 +1193,189 @@
         @yield('content')
     </main>
 
-    <!-- Premium Footer -->
+    <!-- Scenic Horizon Footer -->
     <footer class="gp-footer">
-        <div class="container">
+        @php
+            $footerAddresses = !empty($contactAddresses) ? $contactAddresses : (!empty($siteSettings['general.office_address']) ? [['title' => 'Head Office', 'address' => $siteSettings['general.office_address'], 'map_url' => $siteSettings['general.map_embed_url'] ?? '']] : []);
+            $footerPhones = !empty($contactPhones) ? $contactPhones : (!empty($siteSettings['general.support_phone']) ? [['title' => 'Helpline', 'number' => $siteSettings['general.support_phone']]] : []);
+            $footerEmails = !empty($contactEmails) ? $contactEmails : (!empty($siteSettings['general.support_email']) ? [['title' => 'Support Email', 'email' => $siteSettings['general.support_email']]] : []);
+        @endphp
 
-            <!-- Footer CTA -->
-            <div class="gp-footer-cta">
-                <div>
-                    <span class="gp-footer-cta-badge">
-                        <i class="bi bi-stars"></i>
-                        {{ !empty($siteSettings['general.tagline']) ? $siteSettings['general.tagline'] : 'Your Career Starts Here' }}
-                    </span>
+        <div class="container gp-footer-main">
+            <div class="row gy-5 justify-content-between">
 
-                    <h3>Find the Right College for Your Future</h3>
-
-                    <p>
-                        Explore verified colleges, courses, fees and admission
-                        information — all in one place.
-                    </p>
-                </div>
-
-                <div class="gp-footer-cta-action">
-                    <a href="{{ route('colleges.regular') }}" class="gp-footer-cta-btn">
-                        Explore Colleges
-                        <i class="bi bi-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Footer Main -->
-            <div class="row gy-5">
-
-                <!-- Brand -->
-                <div class="col-lg-4 col-md-6">
+                <!-- Left Brand Block -->
+                <div class="col-lg-4 col-md-12">
                     <a href="{{ route('home') }}" class="gp-footer-brand">
                         <img src="{{ asset('assets/GrowPEC-Logo.png') }}" alt="GrowPEC Logo" class="gp-footer-logo">
                     </a>
 
                     <p class="gp-footer-description">
-                        <strong>Grow Pinnacle Education Consulting Pvt. Ltd.</strong>
-                        — India's trusted platform for college discovery,
-                        course exploration and admission guidance.
+                        Built for students who believe verified admission guidance should be the default.
                     </p>
 
-                    <div class="gp-footer-contact">
-                        @php
-                            $footerAddresses = !empty($contactAddresses) ? $contactAddresses : (!empty($siteSettings['general.office_address']) ? [['title' => 'Head Office', 'address' => $siteSettings['general.office_address']]] : []);
-                            $footerPhones = !empty($contactPhones) ? $contactPhones : (!empty($siteSettings['general.support_phone']) ? [['title' => 'Helpline', 'number' => $siteSettings['general.support_phone']]] : []);
-                            $footerEmails = !empty($contactEmails) ? $contactEmails : (!empty($siteSettings['general.support_email']) ? [['title' => 'Support Email', 'email' => $siteSettings['general.support_email']]] : []);
-                        @endphp
-
-                        @if(!empty($footerAddresses))
-                            <div>
-                                <span class="gp-contact-icon">
-                                    <i class="bi bi-geo-alt"></i>
-                                </span>
-                                <div class="gp-contact-details">
-                                    @foreach($footerAddresses as $addr)
-                                        <div class="{{ !$loop->last ? 'mb-2' : '' }}">
-                                            @if(!empty($addr['title']) && count($footerAddresses) > 1)
-                                                <strong class="d-block text-white" style="font-size: 0.76rem; margin-bottom: 2px;">{{ $addr['title'] }}</strong>
-                                            @endif
-                                            <span>
-                                                {{ $addr['address'] }}
-                                            </span>
-                                        </div>
-                                    @endforeach
-                                </div>
-                            </div>
-                        @endif
-
-                        @if(!empty($footerPhones))
-                            <div>
-                                <span class="gp-contact-icon">
-                                    <i class="bi bi-telephone"></i>
-                                </span>
-                                <div class="gp-contact-details">
-                                    @foreach($footerPhones as $phone)
-                                        <div class="{{ !$loop->last ? 'mb-1' : '' }}">
-                                            @if(!empty($phone['title']) && count($footerPhones) > 1)
-                                                <small class="text-white-50 me-1" style="font-size: 0.68rem;">{{ $phone['title'] }}:</small>
-                                            @endif
-                                            <a href="tel:{{ preg_replace('/[^0-9+]/', '', $phone['number']) }}">
-                                                {{ $phone['number'] }}
-                                            </a>
-                                        </div>
-                                    @endforeach
-                                </div>
-                            </div>
-                        @endif
-
-                        @if(!empty($footerEmails))
-                            <div>
-                                <span class="gp-contact-icon">
-                                    <i class="bi bi-envelope"></i>
-                                </span>
-                                <div class="gp-contact-details">
-                                    @foreach($footerEmails as $email)
-                                        <div class="{{ !$loop->last ? 'mb-1' : '' }}">
-                                            @if(!empty($email['title']) && count($footerEmails) > 1)
-                                                <small class="text-white-50 me-1" style="font-size: 0.68rem;">{{ $email['title'] }}:</small>
-                                            @endif
-                                            <a href="mailto:{{ $email['email'] }}">
-                                                {{ $email['email'] }}
-                                            </a>
-                                        </div>
-                                    @endforeach
-                                </div>
-                            </div>
-                        @endif
-                    </div>
-
                     <div class="gp-social-links">
-                        @if(!empty($siteSettings['social.facebook']))
-                            <a href="{{ $siteSettings['social.facebook'] }}" aria-label="Facebook" target="_blank"
-                                rel="noopener noreferrer">
-                                <i class="bi bi-facebook"></i>
+                        @if(!empty($siteSettings['social.twitter']))
+                            <a href="{{ $siteSettings['social.twitter'] }}" aria-label="X / Twitter" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-twitter-x"></i>
                             </a>
                         @endif
                         @if(!empty($siteSettings['social.instagram']))
-                            <a href="{{ $siteSettings['social.instagram'] }}" aria-label="Instagram" target="_blank"
-                                rel="noopener noreferrer">
+                            <a href="{{ $siteSettings['social.instagram'] }}" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
                                 <i class="bi bi-instagram"></i>
                             </a>
                         @endif
                         @if(!empty($siteSettings['social.linkedin']))
-                            <a href="{{ $siteSettings['social.linkedin'] }}" aria-label="LinkedIn" target="_blank"
-                                rel="noopener noreferrer">
+                            <a href="{{ $siteSettings['social.linkedin'] }}" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
                                 <i class="bi bi-linkedin"></i>
                             </a>
                         @endif
                         @if(!empty($siteSettings['social.youtube']))
-                            <a href="{{ $siteSettings['social.youtube'] }}" aria-label="YouTube" target="_blank"
-                                rel="noopener noreferrer">
+                            <a href="{{ $siteSettings['social.youtube'] }}" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
                                 <i class="bi bi-youtube"></i>
                             </a>
                         @endif
-                        @if(!empty($siteSettings['social.twitter']))
-                            <a href="{{ $siteSettings['social.twitter'] }}" aria-label="X / Twitter" target="_blank"
-                                rel="noopener noreferrer">
-                                <i class="bi bi-twitter-x"></i>
+                        @if(!empty($siteSettings['social.facebook']))
+                            <a href="{{ $siteSettings['social.facebook'] }}" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-facebook"></i>
                             </a>
                         @endif
                     </div>
                 </div>
 
-                <!-- Explore -->
-                <div class="col-lg-2 col-md-6 col-6">
-                    <h6 class="gp-footer-heading">Explore</h6>
+                <!-- Right 4 Airy Columns -->
+                <div class="col-lg-8 col-md-12">
+                    <div class="row gy-4">
 
-                    <ul class="gp-footer-links">
-                        <li>
-                            <a href="{{ route('home') }}">
-                                <i class="bi bi-chevron-right"></i> Home
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('colleges.regular') }}">
-                                <i class="bi bi-chevron-right"></i> Regular Colleges
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('colleges.online') }}">
-                                <i class="bi bi-chevron-right"></i> Online Colleges
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('colleges.compare') }}">
-                                <i class="bi bi-chevron-right"></i> Compare Colleges
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('about') }}">
-                                <i class="bi bi-chevron-right"></i> About Us
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('contact') }}">
-                                <i class="bi bi-chevron-right"></i> Contact Us
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('website.reviews.write') }}">
-                                <i class="bi bi-chevron-right"></i> Rate &amp; Review GrowPec
-                            </a>
-                        </li>
-                        @if(isset($centerLogins) && $centerLogins->isNotEmpty())
-                            @foreach($centerLogins as $cLogin)
+                        <!-- Col 1: Explore -->
+                        <div class="col-6 col-sm-3">
+                            <h6 class="gp-footer-heading">Explore</h6>
+                            <ul class="gp-footer-links">
+                                <li><a href="{{ route('home') }}">Home</a></li>
+                                <li><a href="{{ route('colleges.regular') }}">Regular Colleges</a></li>
+                                @if((string) ($siteSettings['features.enable_online_colleges'] ?? '1') === '1')
+                                    <li><a href="{{ route('colleges.online') }}">Online Colleges</a></li>
+                                @endif
+                                <li><a href="{{ route('colleges.compare') }}">Compare Colleges</a></li>
                                 <li>
-                                    <a href="{{ $cLogin->url }}" target="_blank" rel="noopener noreferrer">
-                                        <i class="bi bi-chevron-right"></i> {{ $cLogin->title }}
-                                    </a>
+                                    @if(request()->routeIs('home'))
+                                        <button type="button" data-bs-toggle="modal" data-bs-target="#websiteReviewModal">
+                                            Rate &amp; Review
+                                        </button>
+                                    @else
+                                        <a href="{{ route('website.reviews.write') }}">Rate &amp; Review</a>
+                                    @endif
                                 </li>
-                            @endforeach
-                        @endif
-                    </ul>
-                </div>
-
-                <!-- Popular Programs -->
-                <div class="col-lg-3 col-md-6 col-6">
-                    <h6 class="gp-footer-heading">Popular Programs</h6>
-
-                    <ul class="gp-footer-links">
-                        <li>
-                            <a href="{{ route('colleges.regular') }}?courses[]=mba">
-                                <i class="bi bi-chevron-right"></i> MBA / PGDM
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('colleges.regular') }}?courses[]=btech">
-                                <i class="bi bi-chevron-right"></i> B.Tech Engineering
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('colleges.regular') }}?courses[]=bca">
-                                <i class="bi bi-chevron-right"></i> BCA / MCA
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('colleges.regular') }}?courses[]=bpharm">
-                                <i class="bi bi-chevron-right"></i> B.Pharm / D.Pharm
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('colleges.regular') }}">
-                                <i class="bi bi-chevron-right"></i> All Courses
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Support -->
-                <div class="col-lg-3 col-md-6">
-                    <h6 class="gp-footer-heading">Need Guidance?</h6>
-
-                    <p class="gp-footer-support-text">
-                        Confused about choosing the right college or course?
-                        Talk to our admission experts for personalized guidance.
-                    </p>
-
-                    <div class="d-flex flex-column gap-2 mb-3">
-                        <button type="button" class="gp-footer-call border-0 text-start w-100" data-bs-toggle="modal" data-bs-target="#counselingModal">
-                            <span class="gp-footer-call-icon">
-                                <i class="bi bi-chat-square-text-fill"></i>
-                            </span>
-
-                            <span>
-                                <small>Admission Guidance</small>
-                                <strong>Enquiry Now</strong>
-                            </span>
-
-                            <i class="bi bi-arrow-up-right"></i>
-                        </button>
-
-                        @php
-                            $primaryPhone = !empty($contactPhones[0]['number']) ? $contactPhones[0]['number'] : ($siteSettings['general.support_phone'] ?? '');
-                            $primaryPhoneTitle = !empty($contactPhones[0]['title']) && $contactPhones[0]['title'] !== 'Helpline' ? $contactPhones[0]['title'] : 'Talk to an Expert';
-                        @endphp
-                        @if(!empty($primaryPhone))
-                            <a href="tel:{{ preg_replace('/[^0-9+]/', '', $primaryPhone) }}" class="gp-footer-call">
-                                <span class="gp-footer-call-icon">
-                                    <i class="bi bi-telephone-fill"></i>
-                                </span>
-
-                                <span>
-                                    <small>{{ $primaryPhoneTitle }}</small>
-                                    <strong>
-                                        {{ $primaryPhone }}
-                                    </strong>
-                                </span>
-
-                                <i class="bi bi-arrow-up-right"></i>
-                            </a>
-                        @endif
-                    </div>
-
-                    <div class="gp-footer-verified">
-                        <i class="bi bi-patch-check-fill"></i>
-                        100% Verified Information
-                    </div>
-                </div>
-            </div>
-
-            <!-- Footer Bottom -->
-            <div class="gp-footer-bottom">
-                <div>
-                    © {{ date('Y') }} <strong>GrowPEC</strong>. All rights reserved.
-                </div>
-
-                <div class="gp-footer-bottom-links">
-                    @if(isset($centerLogins) && $centerLogins->isNotEmpty())
-                        <div class="dropdown d-inline-block me-1">
-                            <a class="dropdown-toggle text-decoration-none" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="color: inherit;">
-                                <i class="bi bi-person-badge-fill text-warning me-1"></i> Center Login
-                            </a>
-                            <ul class="dropdown-menu dropdown-menu-end shadow-lg" style="font-size: .8rem; background: #00224d; border: 1px solid rgba(255,255,255,.15);">
-                                @foreach($centerLogins as $cLogin)
-                                    <li>
-                                        <a class="dropdown-item text-white py-2 px-3 d-flex align-items-center justify-content-between" href="{{ $cLogin->url }}" target="_blank" rel="noopener noreferrer">
-                                            <span>{{ $cLogin->title }}</span>
-                                            <i class="bi bi-box-arrow-up-right small text-warning ms-3"></i>
-                                        </a>
-                                    </li>
-                                @endforeach
                             </ul>
                         </div>
-                        <span>•</span>
-                    @endif
-                    <a href="#">Privacy Policy</a>
-                    <span>•</span>
-                    <a href="#">Terms &amp; Conditions</a>
+
+                        <!-- Col 2: Programs -->
+                        <div class="col-6 col-sm-3">
+                            <h6 class="gp-footer-heading">Programs</h6>
+                            <ul class="gp-footer-links">
+                                <li><a href="{{ route('colleges.regular') }}?courses[]=mba">MBA / PGDM</a></li>
+                                <li><a href="{{ route('colleges.regular') }}?courses[]=btech">B.Tech</a></li>
+                                <li><a href="{{ route('colleges.regular') }}?courses[]=bca">BCA / MCA</a></li>
+                                <li><a href="{{ route('colleges.regular') }}?courses[]=bpharma">B.Pharm / D.Pharm</a></li>
+                                <li><a href="{{ route('colleges.regular') }}">All Courses</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Col 3: Company -->
+                        <div class="col-6 col-sm-3">
+                            <h6 class="gp-footer-heading">Company</h6>
+                            <ul class="gp-footer-links">
+                                <li><a href="{{ route('about') }}">About Us</a></li>
+                                <li><a href="{{ route('contact') }}">Contact Us</a></li>
+                                <li>
+                                    <button type="button" data-bs-toggle="modal" data-bs-target="#counselingModal">
+                                        Enquiry Now
+                                    </button>
+                                </li>
+                                @if(isset($centerLogins) && $centerLogins->isNotEmpty())
+                                    <li class="dropdown">
+                                        <a class="dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            Center Login
+                                        </a>
+                                        <ul class="dropdown-menu shadow-sm border-0" style="font-size: 0.8rem;">
+                                            @foreach($centerLogins as $cLogin)
+                                                <li>
+                                                    <a class="dropdown-item py-1.5 px-3 d-flex align-items-center justify-content-between gap-2" href="{{ $cLogin->url }}" target="_blank" rel="noopener noreferrer">
+                                                        <span>{{ $cLogin->title }}</span>
+                                                        <i class="bi bi-box-arrow-up-right small text-muted"></i>
+                                                    </a>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </li>
+                                @endif
+                            </ul>
+                        </div>
+
+                        <!-- Col 4: Primary Contact Only -->
+                        @php
+                            $mainPhone = $footerPhones[0] ?? null;
+                            $mainEmail = $footerEmails[0] ?? null;
+                            $mainAddress = $footerAddresses[0] ?? null;
+                        @endphp
+                        <div class="col-6 col-sm-3">
+                            <h6 class="gp-footer-heading">Contact</h6>
+
+                            @if($mainPhone)
+                                <div class="gp-footer-contact-item">
+                                    @if(!empty($mainPhone['title']))
+                                        <span class="gp-footer-contact-label">{{ $mainPhone['title'] }}</span>
+                                    @endif
+                                    <a href="tel:{{ preg_replace('/[^0-9+]/', '', $mainPhone['number']) }}" class="gp-footer-contact-val">
+                                        {{ $mainPhone['number'] }}
+                                    </a>
+                                </div>
+                            @endif
+
+                            @if($mainEmail)
+                                <div class="gp-footer-contact-item">
+                                    @if(!empty($mainEmail['title']))
+                                        <span class="gp-footer-contact-label">{{ $mainEmail['title'] }}</span>
+                                    @endif
+                                    <a href="mailto:{{ $mainEmail['email'] }}" class="gp-footer-contact-val">
+                                        {{ $mainEmail['email'] }}
+                                    </a>
+                                </div>
+                            @endif
+
+                            @if($mainAddress)
+                                @php
+                                    $dirMapHref = !empty($mainAddress['map_url'])
+                                        ? (str_contains($mainAddress['map_url'], 'maps/embed') || str_contains($mainAddress['map_url'], 'output=embed')
+                                            ? 'https://www.google.com/maps/search/?api=1&query=' . urlencode($mainAddress['address'])
+                                            : $mainAddress['map_url'])
+                                        : 'https://www.google.com/maps/search/?api=1&query=' . urlencode($mainAddress['address']);
+                                @endphp
+                                <div class="gp-footer-contact-item">
+                                    <span class="gp-footer-contact-label">
+                                        <span>{{ $mainAddress['title'] ?: 'Head Office' }}</span>
+                                        <a href="{{ $dirMapHref }}" target="_blank" rel="noopener noreferrer" class="gp-footer-map-pill">Map ↗</a>
+                                    </span>
+                                    <span class="gp-footer-contact-val">{{ $mainAddress['address'] }}</span>
+                                </div>
+                            @endif
+                        </div>
+
+                    </div>
                 </div>
+
             </div>
 
+            <!-- Centered Copyright -->
+            <div class="gp-footer-center-copy">
+                © {{ date('Y') }} GrowPEC.
+            </div>
+        </div>
+
+        <!-- Scenic Sky + Oversized White Wordmark + Rolling Green Hills -->
+        <div class="gp-footer-horizon" aria-hidden="true">
+            <div class="gp-footer-giant-word">growpec</div>
+            <img src="{{ asset('assets/footer-hills-fg.png') }}" alt="" class="gp-footer-hills-fg" loading="lazy" decoding="async">
         </div>
     </footer>
 
@@ -2462,7 +2160,26 @@
         });
     </script>
 
-    @if(!request()->routeIs('colleges.compare'))
+    @php
+        $enableCompareDock = (string) ($siteSettings['features.enable_comparison_dock'] ?? '1') === '1';
+        $enableFloatingWhatsapp = (string) ($siteSettings['features.enable_floating_whatsapp'] ?? '1') === '1';
+        $whatsappNumber = preg_replace('/\D/', '', $siteSettings['general.whatsapp_number'] ?? '');
+    @endphp
+
+    @if($enableFloatingWhatsapp && !empty($whatsappNumber))
+    <!-- Floating WhatsApp Quick Guidance CTA -->
+    <a href="https://wa.me/{{ $whatsappNumber }}?text={{ urlencode('Hello GrowPec, I need admission guidance.') }}" 
+       class="gp-floating-whatsapp shadow-lg" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       aria-label="Chat with Admission Counselor on WhatsApp"
+       title="Chat on WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+        <span class="gp-floating-whatsapp-tooltip">Chat with Counselor</span>
+    </a>
+    @endif
+
+    @if($enableCompareDock && !request()->routeIs('colleges.compare'))
     <!-- =========================================================
          GrowPEC Floating Comparison Dock
          ========================================================= -->

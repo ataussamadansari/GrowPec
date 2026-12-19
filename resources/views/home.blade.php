@@ -5132,6 +5132,7 @@
 {{-- =========================================================
      2. 🎯 PARTNER UNIVERSITIES MARQUEE
      ========================================================= --}}
+@if((string) ($siteSettings['features.enable_partner_strip'] ?? '1') === '1')
 <section class="partner-strip-section">
     <div class="container text-center mb-3">
         <span class="badge bg-warning-subtle text-dark border px-3 py-2 fw-bold" style="font-size: 0.82rem;">
@@ -5182,6 +5183,7 @@
     </div>
     @endif
 </section>
+@endif
 
 
 {{-- =========================================================
@@ -5336,6 +5338,7 @@
 {{-- =========================================================
      4. TOP ONLINE & DISTANCE UNIVERSITIES
      ========================================================= --}}
+@if((string) ($siteSettings['features.enable_online_colleges'] ?? '1') === '1')
 <section class="py-5 online-section">
     <div class="container">
         <div class="d-flex justify-content-between align-items-end mb-4">
@@ -5400,6 +5403,7 @@
         </div>
     </div>
 </section>
+@endif
 
 {{-- =========================================================
      Top Regular/Distance Colleges
@@ -6479,6 +6483,9 @@
                     const reviewerNameInput = document.getElementById('reviewer_name');
                     if (reviewerNameInput && !hasFormErrors) {
                         reviewerNameInput.focus();
+                    }
+                    if (!hasFormErrors && window.history && typeof window.history.replaceState === 'function') {
+                        window.history.replaceState({}, '', window.location.pathname);
                     }
                     modalEl.removeEventListener('shown.bs.modal', onShown);
                 });

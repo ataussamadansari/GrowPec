@@ -204,16 +204,29 @@ class OnlineUniversitySeeder extends Seeder
             }
 
             $existing = DB::table('colleges')->where('slug', $def['slug'])->first();
-            $payload = array_merge($this->basePayload($def, $stateId, $cityId), ['updated_at' => $now]);
-
             if ($existing) {
-                $collegeId = $existing->id;
-                DB::table('colleges')->where('id', $collegeId)->update($payload);
-                $this->cleanExistingChildData($collegeId);
-            } else {
-                $payload['created_at'] = $now;
-                $collegeId = (int) DB::table('colleges')->insertGetId($payload);
+                // Safe rerun: preserve existing university details, IDs, uploaded images and child records.
+                // Only fill image fields when the database field is currently empty.
+                $imageUpdates = [];
+                if (empty($existing->logo) && ! empty($def['logo'] ?? null)) {
+                    $imageUpdates['logo'] = $def['logo'];
+                }
+                if (empty($existing->banner_image) && ! empty($def['banner_image'] ?? null)) {
+                    $imageUpdates['banner_image'] = $def['banner_image'];
+                }
+                if ($imageUpdates !== []) {
+                    $imageUpdates['updated_at'] = $now;
+                    DB::table('colleges')->where('id', $existing->id)->update($imageUpdates);
+                }
+
+                continue;
             }
+
+            $payload = array_merge($this->basePayload($def, $stateId, $cityId), [
+                'created_at' => $now,
+                'updated_at' => $now,
+            ]);
+            $collegeId = (int) DB::table('colleges')->insertGetId($payload);
 
             $this->insertCourses($collegeId, $def['courses']);
             $this->insertHighlights($collegeId, $def['highlights']);
@@ -225,24 +238,6 @@ class OnlineUniversitySeeder extends Seeder
             $this->insertFacilities($collegeId, $def['facilities']);
             $this->insertFaqs($collegeId, $def['faqs']);
             $this->insertQuickFacts($collegeId, $def);
-        }
-    }
-
-    private function cleanExistingChildData(int $collegeId): void
-    {
-        $tables = [
-            'college_courses',
-            'college_highlights', 'college_accreditations', 'college_admission_sections',
-            'college_scholarships', 'college_placement_stats', 'college_recruiters',
-            'college_career_outcomes', 'college_facilities',
-            'college_loan_options', 'college_faqs', 'college_quick_facts',
-        ];
-
-        foreach ($tables as $table) {
-            if (! Schema::hasTable($table)) {
-                continue;
-            }
-            DB::table($table)->where('college_id', $collegeId)->delete();
         }
     }
 

@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\SystemSetting;
+use Database\Seeders\SystemSettingSeeder;
 
 test('system setting model can store and retrieve structured contact details', function () {
     SystemSetting::clearCache();
@@ -134,12 +135,22 @@ test('public website layout displays multiple contact details in header and foot
 
     $response->assertStatus(200);
 
-    // Topbar & Header
+    // Topbar & Header (sanitized tel hrefs)
     $response->assertSee('+91 97777 88888');
+    $response->assertSee('tel:+919777788888', false);
     $response->assertSee('1800 890 0000');
     $response->assertSee('Admission Line');
 
     // Footer
     $response->assertSee('help@growpec.com');
     $response->assertSee('Knowledge Park II, Greater Noida');
+});
+
+test('system setting seeder populates multi phone, email, address and map defaults', function () {
+    $this->seed(SystemSettingSeeder::class);
+
+    expect(SystemSetting::getPhones())->toHaveCount(3)
+        ->and(SystemSetting::getEmails())->toHaveCount(3)
+        ->and(SystemSetting::getAddresses())->toHaveCount(3)
+        ->and(SystemSetting::get('general.map_embed_url'))->toContain('maps?q=');
 });

@@ -169,7 +169,18 @@ test('homepage renders auto-open review modal and direct link triggers', functio
 
     $response->assertOk()
         ->assertSee('id="websiteReviewModal"', false)
+        ->assertSee('data-bs-target="#websiteReviewModal"', false)
         ->assertSee('handleDirectOpenReviewModal', false)
         ->assertSee('copyGrowPecReviewLink', false)
         ->assertSee('Share direct link');
+});
+
+test('footer rate and review opens modal directly on home and links to review route on inner pages', function () {
+    $homeResponse = $this->get(route('home'));
+    $homeResponse->assertOk()
+        ->assertSee('data-bs-target="#websiteReviewModal"', false);
+
+    $contactResponse = $this->get(route('contact'));
+    $contactResponse->assertOk()
+        ->assertSee(route('website.reviews.write'), false);
 });

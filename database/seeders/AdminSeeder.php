@@ -11,7 +11,13 @@ class AdminSeeder extends Seeder
 {
     public function run(): void
     {
-        $admin = User::firstOrNew(['email' => 'admin@growpec.com']);
+        $email = config('app.admin_seed_email');
+
+        if (! $email) {
+            throw new RuntimeException('Set ADMIN_SEED_EMAIL to seed the admin account.');
+        }
+
+        $admin = User::firstOrNew(['email' => $email]);
         $admin->fill([
             'name' => 'Super Admin',
             'role' => 'super_admin',
