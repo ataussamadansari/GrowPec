@@ -87,7 +87,6 @@ test('public college detail page renders course program rows directly from colle
         'college_id' => $college->id,
         'course_id' => $course->id,
         'specialization_id' => $specialization->id,
-        'specialization' => 'Artificial Intelligence & Machine Learning',
         'fee_amount' => 175000.00,
         'fee_type' => 'per_year',
         'duration' => '4 Years',

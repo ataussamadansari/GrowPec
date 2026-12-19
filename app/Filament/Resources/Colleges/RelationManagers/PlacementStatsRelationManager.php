@@ -44,10 +44,6 @@ class PlacementStatsRelationManager extends RelationManager
                     ->numeric()
                     ->placeholder('e.g. 95')
                     ->label('Placement Percentage (%)'),
-                TextInput::make('course')
-                    ->maxLength(100)
-                    ->placeholder('e.g. B.Tech, MBA, Overall')
-                    ->label('Course / Program Focus'),
                 Textarea::make('description')
                     ->rows(2)
                     ->columnSpanFull()
@@ -80,9 +76,6 @@ class PlacementStatsRelationManager extends RelationManager
                 TextColumn::make('placement_percentage')
                     ->formatStateUsing(fn ($state): string => $state ? "{$state}%" : '—')
                     ->label('Placement %'),
-                TextColumn::make('course')
-                    ->placeholder('Overall')
-                    ->label('Course'),
                 IconColumn::make('status')
                     ->boolean()
                     ->label('Active'),

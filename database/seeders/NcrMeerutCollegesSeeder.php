@@ -3104,7 +3104,6 @@ class NcrMeerutCollegesSeeder extends Seeder
         $this->insertCollegeRecruiters($collegeId, $def['recruiters'] ?? []);
         $this->insertCollegeScholarships($collegeId, $def['scholarships'] ?? []);
         $this->insertCollegeAdmissionSections($collegeId, $def['admission_sections'] ?? []);
-        $this->insertCollegeQuickFacts($collegeId, $def);
     }
 
     /**
@@ -3153,7 +3152,6 @@ class NcrMeerutCollegesSeeder extends Seeder
             DB::table('college_courses')->insert([
                 'college_id' => $collegeId,
                 'course_id' => $courseId,
-                'specialization' => $c['spec'],
                 'specialization_id' => $specId,
                 'fee_amount' => $c['fee'],
                 'fee_type' => $c['type'] ?? 'per_year',
@@ -3296,7 +3294,6 @@ class NcrMeerutCollegesSeeder extends Seeder
                 'label' => $stat['label'],
                 'value' => $stat['value'],
                 'year' => $stat['year'] ?? '2024',
-                'course' => null,
                 'description' => null,
                 'sort_order' => $i + 1,
                 'status' => true,
@@ -3393,46 +3390,6 @@ class NcrMeerutCollegesSeeder extends Seeder
     }
 
     /**
-     * Insert quick facts.
-     *
-     * @param  array<string, mixed>  $def
-     */
-    private function insertCollegeQuickFacts(int $collegeId, array $def): void
-    {
-        if (! Schema::hasTable('college_quick_facts')) {
-            return;
-        }
-
-        $now = now();
-        $isOnline = ($def['college_mode'] ?? 'regular') === 'online';
-        $facts = [
-            ['parameter' => 'Type of Institution', 'value' => ($def['type'] ?? 'Private').' College / Institute', 'icon' => 'building'],
-            ['parameter' => 'Year of Establishment', 'value' => (string) $def['year'], 'icon' => 'calendar'],
-            ['parameter' => 'Statutory Approvals', 'value' => $def['approvals'], 'icon' => 'shield-check'],
-            ['parameter' => 'NAAC Grade', 'value' => 'Grade '.($def['naac_grade'] ?? 'B+'), 'icon' => 'patch-check-fill'],
-            ['parameter' => 'Mode of Education', 'value' => $isOnline ? 'Online Degree Program' : 'Regular Full-Time Campus Degree', 'icon' => 'mortarboard'],
-            ['parameter' => 'Campus Area', 'value' => $def['campus'], 'icon' => 'geo-alt'],
-            ['parameter' => 'Highest Package', 'value' => $def['highest'], 'icon' => 'briefcase'],
-            ['parameter' => 'Average Package', 'value' => $def['average'], 'icon' => 'cash-coin'],
-            ['parameter' => 'Hostel Facility', 'value' => $isOnline ? 'Not Applicable (Online)' : 'Separate Boys & Girls Hostels Available', 'icon' => 'house'],
-            ['parameter' => 'Location', 'value' => $def['city'].', '.$def['state'], 'icon' => 'pin-map'],
-        ];
-
-        foreach ($facts as $idx => $fact) {
-            DB::table('college_quick_facts')->insert([
-                'college_id' => $collegeId,
-                'parameter' => $fact['parameter'],
-                'value' => $fact['value'],
-                'icon' => $fact['icon'],
-                'sort_order' => $idx + 1,
-                'status' => true,
-                'created_at' => $now,
-                'updated_at' => $now,
-            ]);
-        }
-    }
-
-    /**
      * Build base college payload.
      *
      * @param  array<string, mixed>  $d
@@ -3441,9 +3398,6 @@ class NcrMeerutCollegesSeeder extends Seeder
     private function buildBasePayload(array $d, int $stateId, int $cityId, ?int $parentCollegeId): array
     {
         $isOnline = ($d['college_mode'] ?? 'regular') === 'online';
-        $fees = array_column($d['courses'], 'fee');
-        $minFee = ! empty($fees) ? min($fees) : 40000;
-        $maxFee = ! empty($fees) ? max($fees) : 150000;
 
         $payload = [
             'parent_college_id' => $parentCollegeId,
@@ -3475,8 +3429,6 @@ class NcrMeerutCollegesSeeder extends Seeder
             'has_boys_hostel' => ! $isOnline,
             'has_girls_hostel' => ! $isOnline,
             'overview' => $d['overview'],
-            'admission_process' => null,
-            'scholarship_info' => $d['scholarship_info'],
             'sample_certificate_image' => null,
             'brochure_pdf' => null,
             'is_featured' => $d['is_featured'] ?? false,
@@ -3484,31 +3436,6 @@ class NcrMeerutCollegesSeeder extends Seeder
             'seo_title' => $d['name'].' — Admission, Courses, Fees, Cutoff & Placements | GrowPec',
             'seo_description' => 'Get authentic admission details, fees, courses, ranking, scholarships, and placements for '.$d['name'].' on GrowPec.',
         ];
-
-        if (Schema::hasColumn('colleges', 'exam_mode')) {
-            $payload['exam_mode'] = $isOnline ? 'Online Proctored Remote Semester Examinations' : 'Offline Semester Examinations';
-        }
-        if (Schema::hasColumn('colleges', 'learning_mode')) {
-            $payload['learning_mode'] = $isOnline ? '100% Online + LMS Portal + Live Interactive Classes' : 'Full-Time On-Campus Regular Degree';
-        }
-        if (Schema::hasColumn('colleges', 'emi_available')) {
-            $payload['emi_available'] = true;
-        }
-        if (Schema::hasColumn('colleges', 'emi_starts_at')) {
-            $payload['emi_starts_at'] = 6500.00;
-        }
-        if (Schema::hasColumn('colleges', 'min_fees')) {
-            $payload['min_fees'] = $minFee;
-        }
-        if (Schema::hasColumn('colleges', 'max_fees')) {
-            $payload['max_fees'] = $maxFee;
-        }
-        if (Schema::hasColumn('colleges', 'facilities')) {
-            $payload['facilities'] = json_encode(array_column($d['facilities'] ?? [], 'name'));
-        }
-        if (Schema::hasColumn('colleges', 'highlights')) {
-            $payload['highlights'] = json_encode($d['highlights'] ?? []);
-        }
 
         return $payload;
     }

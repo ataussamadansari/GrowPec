@@ -7400,7 +7400,6 @@ All distance and online degrees awarded by Shobhit University carry complete sta
         $this->insertCollegeRecruiters($collegeId, $def['recruiters'] ?? []);
         $this->insertCollegeScholarships($collegeId, $def['scholarships'] ?? []);
         $this->insertCollegeAdmissionSections($collegeId, $def['admission_sections'] ?? []);
-        $this->insertCollegeQuickFacts($collegeId, $def);
     }
 
     /**
@@ -7419,7 +7418,6 @@ All distance and online degrees awarded by Shobhit University carry complete sta
             'college_career_outcomes',
             'college_facilities',
             'college_faqs',
-            'college_quick_facts',
         ];
 
         foreach ($tables as $table) {
@@ -7452,7 +7450,6 @@ All distance and online degrees awarded by Shobhit University carry complete sta
             $ccData = [
                 'college_id' => $collegeId,
                 'course_id' => $courseId,
-                'specialization' => $c['spec'],
                 'specialization_id' => $specId,
                 'fee_amount' => $c['fee'],
                 'fee_type' => $c['type'] ?? 'per_year',
@@ -7635,7 +7632,6 @@ All distance and online degrees awarded by Shobhit University carry complete sta
                 'label' => $stat['label'],
                 'value' => $stat['value'],
                 'year' => $stat['year'] ?? '2024',
-                'course' => null,
                 'description' => null,
                 'sort_order' => $i + 1,
                 'status' => true,
@@ -7723,44 +7719,6 @@ All distance and online degrees awarded by Shobhit University carry complete sta
     }
 
     /**
-     * Insert quick facts
-     */
-    private function insertCollegeQuickFacts(int $collegeId, array $def): void
-    {
-        if (! Schema::hasTable('college_quick_facts')) {
-            return;
-        }
-
-        $now = now();
-        $facts = [
-            ['parameter' => 'Type of University',    'value' => $def['type'].' University',                           'icon' => 'building'],
-            ['parameter' => 'Year of Establishment', 'value' => (string) $def['year'],                                  'icon' => 'calendar'],
-            ['parameter' => 'Statutory Approvals',   'value' => $def['approvals'],                                     'icon' => 'shield-check'],
-            ['parameter' => 'NAAC Grade',            'value' => 'Grade '.($def['naac_grade'] ?? 'B++'),               'icon' => 'patch-check-fill'],
-            ['parameter' => 'Mode of Education',     'value' => '100% Online Degree (UGC-DEB Entitled)',              'icon' => 'laptop'],
-            ['parameter' => 'Examination Mode',      'value' => 'Online Proctored Remote Semester Examinations',       'icon' => 'display'],
-            ['parameter' => 'Learning Platform',     'value' => 'IIMT Cloud LMS (Live Webinars & Recorded Classes)',  'icon' => 'camera-video'],
-            ['parameter' => 'Highest Placement',     'value' => $def['highest'],                                      'icon' => 'briefcase'],
-            ['parameter' => 'Average Package',       'value' => $def['average'],                                      'icon' => 'cash-coin'],
-            ['parameter' => 'No-Cost EMI Options',   'value' => 'Available (Starting ₹2,500/Month)',                  'icon' => 'credit-card-2-front'],
-            ['parameter' => 'Campus / Location',     'value' => $def['city'].', '.$def['state'],                  'icon' => 'pin-map'],
-        ];
-
-        foreach ($facts as $idx => $fact) {
-            DB::table('college_quick_facts')->insert([
-                'college_id' => $collegeId,
-                'parameter' => $fact['parameter'],
-                'value' => $fact['value'],
-                'icon' => $fact['icon'],
-                'sort_order' => $idx + 1,
-                'status' => true,
-                'created_at' => $now,
-                'updated_at' => $now,
-            ]);
-        }
-    }
-
-    /**
      * Build base college payload
      *
      * @param  array<string, mixed>  $d
@@ -7768,10 +7726,6 @@ All distance and online degrees awarded by Shobhit University carry complete sta
      */
     private function buildBasePayload(array $d, int $stateId, int $cityId): array
     {
-        $fees = array_column($d['courses'], 'fee');
-        $minFee = ! empty($fees) ? min($fees) : 10000;
-        $maxFee = ! empty($fees) ? max($fees) : 28000;
-
         $typeMap = [
             'State Public' => 'Govt',
             'Central Public' => 'Govt',
@@ -7809,8 +7763,6 @@ All distance and online degrees awarded by Shobhit University carry complete sta
             'has_boys_hostel' => false,
             'has_girls_hostel' => false,
             'overview' => $d['overview'],
-            'admission_process' => null,
-            'scholarship_info' => $d['scholarship_info'],
             'sample_certificate_image' => null,
             'brochure_pdf' => null,
             'is_featured' => $d['is_featured'] ?? false,
@@ -7818,34 +7770,6 @@ All distance and online degrees awarded by Shobhit University carry complete sta
             'seo_title' => $d['name'].' — Online Degree Admission, Fees, Courses, Eligibility & Placements | GrowPec',
             'seo_description' => 'Explore '.$d['name'].' UGC-DEB entitled online degree programs, authentic fee structures, eligibility criteria, LMS platform, and placement support on GrowPec.',
         ];
-
-        if (Schema::hasColumn('colleges', 'exam_mode')) {
-            $payload['exam_mode'] = 'Online Proctored Remote Semester Examinations';
-        }
-        if (Schema::hasColumn('colleges', 'learning_mode')) {
-            $payload['learning_mode'] = '100% Online + LMS Portal + Live Interactive Weekend Classes';
-        }
-        if (Schema::hasColumn('colleges', 'emi_available')) {
-            $payload['emi_available'] = true;
-        }
-        if (Schema::hasColumn('colleges', 'emi_starts_at')) {
-            $payload['emi_starts_at'] = 2500.00;
-        }
-        if (Schema::hasColumn('colleges', 'min_fees')) {
-            $payload['min_fees'] = $minFee;
-        }
-        if (Schema::hasColumn('colleges', 'max_fees')) {
-            $payload['max_fees'] = $maxFee;
-        }
-        if (Schema::hasColumn('colleges', 'facilities')) {
-            $payload['facilities'] = json_encode(array_column($d['facilities'] ?? [], 'name'));
-        }
-        if (Schema::hasColumn('colleges', 'highlights')) {
-            $payload['highlights'] = json_encode($d['highlights'] ?? []);
-        }
-        if (Schema::hasColumn('colleges', 'faqs')) {
-            $payload['faqs'] = json_encode($d['faqs'] ?? []);
-        }
 
         return $payload;
     }

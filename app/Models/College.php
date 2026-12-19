@@ -42,8 +42,6 @@ class College extends Model
         'has_boys_hostel',
         'has_girls_hostel',
         'overview',
-        'admission_process',
-        'scholarship_info',
         'sample_certificate_image',
         'brochure_pdf',
         'naac_grade',
@@ -154,7 +152,7 @@ class College extends Model
     public function courses(): BelongsToMany
     {
         return $this->belongsToMany(Course::class, 'college_courses')
-            ->withPivot('specialization', 'fee_amount', 'fee_type', 'eligibility')
+            ->withPivot('specialization_id', 'fee_amount', 'fee_type', 'eligibility')
             ->withTimestamps();
     }
 
@@ -245,11 +243,6 @@ class College extends Model
     public function scholarships(): HasMany
     {
         return $this->hasMany(CollegeScholarship::class)->orderBy('sort_order');
-    }
-
-    public function collegeScholarships(): HasMany
-    {
-        return $this->scholarships();
     }
 
     public function placementStats(): HasMany

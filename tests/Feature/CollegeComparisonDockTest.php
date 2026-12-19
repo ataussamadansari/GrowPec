@@ -27,11 +27,17 @@ test('layout includes comparison dock markup and javascript engine', function ()
 
     $response->assertStatus(200);
     $response->assertSee('id="gpCompareDock"', false);
+    $response->assertSee('data-compare-url="'.route('colleges.compare').'"', false);
     $response->assertSee('gp-compare-dock-title', false);
     $response->assertSee('Compare Colleges');
-    $response->assertSee('GP_COMPARE', false);
-    $response->assertSee('growpec_compare_colleges', false);
     $response->assertSee('gpCompareSubmitBtn', false);
+    $response->assertSee('/build/assets/layout-', false);
+
+    $layoutJs = file_get_contents(resource_path('js/layout.js'));
+    expect($layoutJs)
+        ->toContain('GP_COMPARE')
+        ->toContain('growpec_compare_colleges')
+        ->toContain('window.GP_COMPARE = GP_COMPARE');
 });
 
 test('college listing cards include compare quick action buttons with data attributes', function () {

@@ -110,7 +110,11 @@ test('counseling modal renders separate success box and omits string course fall
     $response->assertSee('id="gpConsultancyForm"', false);
     $response->assertDontSee('value="MBA"', false);
     $response->assertDontSee('value="B.Tech"', false);
-    $response->assertSee("successBox.classList.remove('d-none')", false);
-    $response->assertSee("form.classList.add('d-none')", false);
-    $response->assertSee("form.classList.remove('d-none')", false);
+    $response->assertSee('/build/assets/layout-', false);
+
+    $layoutJs = file_get_contents(resource_path('js/layout.js'));
+    expect($layoutJs)
+        ->toContain("successBox.classList.remove('d-none')")
+        ->toContain("form.classList.add('d-none')")
+        ->toContain("form.classList.remove('d-none')");
 });

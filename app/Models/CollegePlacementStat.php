@@ -13,7 +13,6 @@ class CollegePlacementStat extends Model
         'value',
         'placement_percentage',
         'year',
-        'course',
         'description',
         'sort_order',
         'status',

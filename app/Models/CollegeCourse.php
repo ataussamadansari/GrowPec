@@ -11,7 +11,6 @@ class CollegeCourse extends Model
         'college_id',
         'course_id',
         'specialization_id',
-        'specialization',
         'fee_amount',
         'fee_type',
         'eligibility',
@@ -38,15 +37,6 @@ class CollegeCourse extends Model
             // Auto-fill duration from Course master if blank
             if (empty($collegeCourse->duration) && $collegeCourse->course_id) {
                 $collegeCourse->duration = Course::find($collegeCourse->course_id)?->duration;
-            }
-
-            // Keep specialization string and specialization_id synchronized
-            if ($collegeCourse->specialization_id && empty($collegeCourse->specialization)) {
-                $collegeCourse->specialization = Specialization::find($collegeCourse->specialization_id)?->name;
-            } elseif ($collegeCourse->specialization && empty($collegeCourse->specialization_id) && $collegeCourse->course_id) {
-                $collegeCourse->specialization_id = Specialization::where('course_id', $collegeCourse->course_id)
-                    ->where('name', $collegeCourse->specialization)
-                    ->value('id');
             }
         });
     }
@@ -111,11 +101,10 @@ class CollegeCourse extends Model
     }
 
     /**
-     * Resolves specialization title from relationship or attribute fallback.
+     * Resolves specialization title from relationship.
      */
     public function getSpecializationTitleAttribute(): string
     {
-        return $this->specializationRelation?->name
-            ?? (is_string($this->attributes['specialization'] ?? null) && ! empty($this->attributes['specialization']) ? $this->attributes['specialization'] : 'General / Core');
+        return $this->specializationRelation?->name ?? 'General / Core';
     }
 }

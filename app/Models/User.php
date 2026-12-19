@@ -26,8 +26,6 @@ class User extends Authenticatable implements FilamentUser
         'phone',
         'gender',
         'dob',
-        'state',
-        'city',
         'address',
         'avatar',
         'role',

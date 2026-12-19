@@ -59,15 +59,6 @@ class CollegeCoursesRelationManager extends RelationManager
                             ->pluck('name', 'id');
                     })
                     ->searchable()
-                    ->live()
-                    ->afterStateUpdated(function ($state, callable $set) {
-                        if ($state) {
-                            $spec = Specialization::find($state);
-                            if ($spec) {
-                                $set('specialization', $spec->name);
-                            }
-                        }
-                    })
                     ->createOptionUsing(function (array $data, callable $get): int {
                         $courseId = $get('course_id');
                         $spec = Specialization::create([
@@ -85,11 +76,6 @@ class CollegeCoursesRelationManager extends RelationManager
                             ->label('New Specialization Name')
                             ->placeholder('e.g. Artificial Intelligence, Data Science'),
                     ]),
-                TextInput::make('specialization')
-                    ->maxLength(255)
-                    ->placeholder('e.g. Computer Science, AI & ML, Finance')
-                    ->helperText('Auto-filled from dropdown above. Leave blank if selecting a master specialization.')
-                    ->label('Specialization Title (Custom Override)'),
                 TextInput::make('duration')
                     ->maxLength(50)
                     ->placeholder('e.g. 4 Years')
@@ -124,14 +110,13 @@ class CollegeCoursesRelationManager extends RelationManager
     public function table(Table $table): Table
     {
         return $table
-            ->recordTitleAttribute('specialization')
             ->columns([
                 TextColumn::make('course.name')
                     ->searchable()
                     ->sortable()
                     ->weight('medium')
                     ->label('Course'),
-                TextColumn::make('specialization')
+                TextColumn::make('specializationRelation.name')
                     ->searchable()
                     ->sortable()
                     ->placeholder('General / Core')

@@ -16,6 +16,7 @@ use App\Filament\Resources\Colleges\RelationManagers\ScholarshipsRelationManager
 use App\Models\City;
 use App\Models\College;
 use App\Models\Course;
+use App\Models\Specialization;
 use App\Models\State;
 use App\Models\Stream;
 use App\Models\User;
@@ -150,6 +151,13 @@ test('college course relation manager creates course offerings', function () {
         'duration' => '4 Years',
     ]);
 
+    $specialization = Specialization::create([
+        'course_id' => $course->id,
+        'name' => 'Artificial Intelligence & Data Science',
+        'slug' => 'artificial-intelligence-data-science-'.uniqid(),
+        'status' => true,
+    ]);
+
     Livewire::test(CollegeCoursesRelationManager::class, [
         'ownerRecord' => $college,
         'pageClass' => EditCollege::class,
@@ -157,7 +165,7 @@ test('college course relation manager creates course offerings', function () {
         ->assertSuccessful()
         ->callTableAction('create', data: [
             'course_id' => $course->id,
-            'specialization' => 'Artificial Intelligence & Data Science',
+            'specialization_id' => $specialization->id,
             'fee_amount' => 180000,
             'fee_type' => 'per_year',
             'duration' => '4 Years',
@@ -168,7 +176,7 @@ test('college course relation manager creates course offerings', function () {
     $this->assertDatabaseHas('college_courses', [
         'college_id' => $college->id,
         'course_id' => $course->id,
-        'specialization' => 'Artificial Intelligence & Data Science',
+        'specialization_id' => $specialization->id,
         'fee_amount' => 180000,
     ]);
 });

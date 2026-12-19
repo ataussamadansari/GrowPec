@@ -3335,7 +3335,6 @@ class RegularCollegeSeeder extends Seeder
         $this->insertCollegeRecruiters($collegeId, $def['recruiters'] ?? []);
         $this->insertCollegeScholarships($collegeId, $def['scholarships'] ?? []);
         $this->insertCollegeAdmissionSections($collegeId, $def['admission_sections'] ?? []);
-        $this->insertCollegeQuickFacts($collegeId, $def);
     }
 
     /**
@@ -3354,7 +3353,6 @@ class RegularCollegeSeeder extends Seeder
             'college_career_outcomes',
             'college_facilities',
             'college_faqs',
-            'college_quick_facts',
         ];
 
         foreach ($tables as $table) {
@@ -3386,7 +3384,6 @@ class RegularCollegeSeeder extends Seeder
             $ccData = [
                 'college_id' => $collegeId,
                 'course_id' => $courseId,
-                'specialization' => $c['spec'],
                 'specialization_id' => $specId,
                 'fee_amount' => $c['fee'],
                 'fee_type' => $c['type'] ?? 'per_year',
@@ -3493,7 +3490,6 @@ class RegularCollegeSeeder extends Seeder
                 'label' => $stat['label'],
                 'value' => $stat['value'],
                 'year' => $stat['year'] ?? '2024',
-                'course' => null,
                 'description' => null,
                 'sort_order' => $i + 1,
                 'status' => true,
@@ -3581,43 +3577,6 @@ class RegularCollegeSeeder extends Seeder
     }
 
     /**
-     * Insert quick facts
-     */
-    private function insertCollegeQuickFacts(int $collegeId, array $def): void
-    {
-        if (! Schema::hasTable('college_quick_facts')) {
-            return;
-        }
-
-        $now = now();
-        $facts = [
-            ['parameter' => 'Type of University',    'value' => $def['type'].' University',               'icon' => 'building'],
-            ['parameter' => 'Year of Establishment', 'value' => (string) $def['year'],                      'icon' => 'calendar'],
-            ['parameter' => 'Statutory Approvals',   'value' => $def['approvals'],                           'icon' => 'shield-check'],
-            ['parameter' => 'NAAC Grade',            'value' => 'Grade '.($def['naac_grade'] ?? 'A+'),     'icon' => 'patch-check-fill'],
-            ['parameter' => 'Mode of Education',     'value' => 'Regular Full-Time Campus Degree',           'icon' => 'mortarboard'],
-            ['parameter' => 'Campus Size',           'value' => $def['campus'],                              'icon' => 'geo-alt'],
-            ['parameter' => 'Highest Package',       'value' => $def['highest'],                            'icon' => 'briefcase'],
-            ['parameter' => 'Average Package',       'value' => $def['average'],                            'icon' => 'cash-coin'],
-            ['parameter' => 'Hostel Facility',       'value' => 'Separate AC & Non-AC Boys & Girls Hostels', 'icon' => 'house'],
-            ['parameter' => 'Location',              'value' => $def['city'].', '.$def['state'],        'icon' => 'pin-map'],
-        ];
-
-        foreach ($facts as $idx => $fact) {
-            DB::table('college_quick_facts')->insert([
-                'college_id' => $collegeId,
-                'parameter' => $fact['parameter'],
-                'value' => $fact['value'],
-                'icon' => $fact['icon'],
-                'sort_order' => $idx + 1,
-                'status' => true,
-                'created_at' => $now,
-                'updated_at' => $now,
-            ]);
-        }
-    }
-
-    /**
      * Build base college payload
      *
      * @param  array<string, mixed>  $d
@@ -3625,10 +3584,6 @@ class RegularCollegeSeeder extends Seeder
      */
     private function buildBasePayload(array $d, int $stateId, int $cityId): array
     {
-        $fees = array_column($d['courses'], 'fee');
-        $minFee = ! empty($fees) ? min($fees) : 100000;
-        $maxFee = ! empty($fees) ? max($fees) : 500000;
-
         $typeMap = [
             'State Public' => 'Govt',
             'Central Public' => 'Govt',
@@ -3666,8 +3621,6 @@ class RegularCollegeSeeder extends Seeder
             'has_boys_hostel' => true,
             'has_girls_hostel' => true,
             'overview' => $d['overview'],
-            'admission_process' => null,
-            'scholarship_info' => $d['scholarship_info'],
             'sample_certificate_image' => null,
             'brochure_pdf' => null,
             'is_featured' => $d['is_featured'] ?? false,
@@ -3675,34 +3628,6 @@ class RegularCollegeSeeder extends Seeder
             'seo_title' => $d['name'].' — Admission, Courses, Fees, Cutoff & Placements | GrowPec',
             'seo_description' => 'Get comprehensive admission details, fees, courses, ranking, scholarships, and placements for '.$d['name'].' on GrowPec.',
         ];
-
-        if (Schema::hasColumn('colleges', 'exam_mode')) {
-            $payload['exam_mode'] = 'Offline Semester Examinations';
-        }
-        if (Schema::hasColumn('colleges', 'learning_mode')) {
-            $payload['learning_mode'] = 'Full-Time On-Campus Regular Degree';
-        }
-        if (Schema::hasColumn('colleges', 'emi_available')) {
-            $payload['emi_available'] = true;
-        }
-        if (Schema::hasColumn('colleges', 'emi_starts_at')) {
-            $payload['emi_starts_at'] = 8500.00;
-        }
-        if (Schema::hasColumn('colleges', 'min_fees')) {
-            $payload['min_fees'] = $minFee;
-        }
-        if (Schema::hasColumn('colleges', 'max_fees')) {
-            $payload['max_fees'] = $maxFee;
-        }
-        if (Schema::hasColumn('colleges', 'facilities')) {
-            $payload['facilities'] = json_encode(array_column($d['facilities'], 'name'));
-        }
-        if (Schema::hasColumn('colleges', 'highlights')) {
-            $payload['highlights'] = json_encode($d['highlights']);
-        }
-        if (Schema::hasColumn('colleges', 'faqs')) {
-            $payload['faqs'] = json_encode($d['faqs']);
-        }
 
         return $payload;
     }

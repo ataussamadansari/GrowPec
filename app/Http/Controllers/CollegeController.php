@@ -102,7 +102,7 @@ class CollegeController extends Controller
         }
 
         // 4. Admission (Common #4)
-        if (($college->admissionSections?->count() ?? 0) > 0 || ! empty($college->admission_process)) {
+        if (($college->admissionSections?->count() ?? 0) > 0) {
             $quickNav[] = ['id' => 'sec-admission', 'title' => 'Admission', 'icon' => 'bi-card-checklist'];
         }
 
@@ -137,7 +137,7 @@ class CollegeController extends Controller
             $quickNav[] = ['id' => 'sec-reviews', 'title' => 'Reviews', 'icon' => 'bi-star-half'];
         } else {
             // Regular 5. Scholarships
-            if (($college->scholarships?->count() ?? 0) > 0 || ! empty($college->scholarship_info)) {
+            if (($college->scholarships?->count() ?? 0) > 0) {
                 $quickNav[] = ['id' => 'sec-scholarships', 'title' => 'Scholarships', 'icon' => 'bi-award'];
             }
 

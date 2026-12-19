@@ -256,13 +256,6 @@ class CollegeForm
                                         Textarea::make('overview')
                                             ->rows(5)
                                             ->label('College Overview & History'),
-                                        Textarea::make('admission_process')
-                                            ->rows(4)
-                                            ->label('Admission Process & Criteria'),
-                                        Textarea::make('scholarship_info')
-                                            ->rows(4)
-                                            ->label('Scholarships & Financial Aid Overview')
-                                            ->visible(fn (Get $get) => $get('college_mode') !== 'online'),
                                     ]),
 
                                 Section::make('Search Engine Optimization (SEO)')

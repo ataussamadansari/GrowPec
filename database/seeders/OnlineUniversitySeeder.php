@@ -237,7 +237,6 @@ class OnlineUniversitySeeder extends Seeder
             $this->insertCareerOutcomes($collegeId, $def['career_outcomes']);
             $this->insertFacilities($collegeId, $def['facilities']);
             $this->insertFaqs($collegeId, $def['faqs']);
-            $this->insertQuickFacts($collegeId, $def);
         }
     }
 
@@ -1669,7 +1668,6 @@ class OnlineUniversitySeeder extends Seeder
             $ccPayload = [
                 'college_id' => $collegeId,
                 'course_id' => $courseId,
-                'specialization' => $c['spec'],
                 'specialization_id' => $specId,
                 'fee_amount' => $c['fee'],
                 'fee_type' => $c['type'],
@@ -1805,7 +1803,6 @@ class OnlineUniversitySeeder extends Seeder
                     'value' => $s['value'],
                     'placement_percentage' => null,
                     'year' => $s['year'] ?? null,
-                    'course' => $s['course'] ?? null,
                     'description' => null,
                     'sort_order' => $i,
                     'status' => true,
@@ -1893,46 +1890,8 @@ class OnlineUniversitySeeder extends Seeder
         }
     }
 
-    private function insertQuickFacts(int $collegeId, array $def): void
-    {
-        $now = now();
-        if (! Schema::hasTable('college_quick_facts')) {
-            return;
-        }
-
-        $facts = [
-            ['parameter' => 'Type of University',    'value' => $def['type'].' University',                     'icon' => 'building'],
-            ['parameter' => 'Year of Establishment', 'value' => (string) $def['year'],                            'icon' => 'calendar'],
-            ['parameter' => 'Approvals & Statutory', 'value' => $def['approvals'],                                 'icon' => 'shield-check'],
-            ['parameter' => 'NAAC Grade',            'value' => 'Grade '.($def['naac_grade'] ?? 'A'),           'icon' => 'patch-check-fill'],
-            ['parameter' => 'Mode of Education',     'value' => '100% Online (LMS + Live & Recorded Lectures)',  'icon' => 'laptop'],
-            ['parameter' => 'Examination Mode',      'value' => 'Online Proctored Semester Examinations',         'icon' => 'display'],
-            ['parameter' => 'Highest Package',       'value' => $def['highest'],                                  'icon' => 'briefcase'],
-            ['parameter' => 'Average Package',       'value' => $def['average'],                                  'icon' => 'cash-coin'],
-            ['parameter' => 'No-Cost EMI',           'value' => 'Available (Starting ₹3,500 - ₹4,500/Month)',     'icon' => 'credit-card-2-front'],
-            ['parameter' => 'Campus / Location',     'value' => $def['city'].', '.$def['state'],              'icon' => 'geo-alt'],
-        ];
-
-        foreach ($facts as $idx => $fact) {
-            DB::table('college_quick_facts')->insert([
-                'college_id' => $collegeId,
-                'parameter' => $fact['parameter'],
-                'value' => $fact['value'],
-                'icon' => $fact['icon'],
-                'sort_order' => $idx + 1,
-                'status' => true,
-                'created_at' => $now,
-                'updated_at' => $now,
-            ]);
-        }
-    }
-
     private function basePayload(array $d, int $stateId, int $cityId): array
     {
-        $fees = array_column($d['courses'], 'fee');
-        $minFee = ! empty($fees) ? min($fees) : 25000;
-        $maxFee = ! empty($fees) ? max($fees) : 85000;
-
         $payload = [
             'name' => $d['name'],
             'short_name' => $d['short_name'],
@@ -1961,8 +1920,6 @@ class OnlineUniversitySeeder extends Seeder
             'has_boys_hostel' => false,
             'has_girls_hostel' => false,
             'overview' => $d['overview'],
-            'admission_process' => null,
-            'scholarship_info' => $d['scholarship_info'],
             'sample_certificate_image' => null,
             'brochure_pdf' => null,
             'is_featured' => $d['is_featured'] ?? false,
@@ -1970,34 +1927,6 @@ class OnlineUniversitySeeder extends Seeder
             'seo_title' => $d['name'].' — Online Degree Admission, Fees, Courses & Placements | GrowPec',
             'seo_description' => 'Explore '.$d['name'].' online degree courses, fee structure, UGC-DEB approvals, admission process, scholarships, and placements on GrowPec.',
         ];
-
-        if (Schema::hasColumn('colleges', 'exam_mode')) {
-            $payload['exam_mode'] = 'Online Proctored Semester Examinations';
-        }
-        if (Schema::hasColumn('colleges', 'learning_mode')) {
-            $payload['learning_mode'] = '100% Online + Live Interactive Classes + LMS Portal';
-        }
-        if (Schema::hasColumn('colleges', 'emi_available')) {
-            $payload['emi_available'] = true;
-        }
-        if (Schema::hasColumn('colleges', 'emi_starts_at')) {
-            $payload['emi_starts_at'] = 3999.00;
-        }
-        if (Schema::hasColumn('colleges', 'min_fees')) {
-            $payload['min_fees'] = $minFee;
-        }
-        if (Schema::hasColumn('colleges', 'max_fees')) {
-            $payload['max_fees'] = $maxFee;
-        }
-        if (Schema::hasColumn('colleges', 'facilities')) {
-            $payload['facilities'] = json_encode(array_column($d['facilities'], 'name'));
-        }
-        if (Schema::hasColumn('colleges', 'highlights')) {
-            $payload['highlights'] = json_encode($d['highlights']);
-        }
-        if (Schema::hasColumn('colleges', 'faqs')) {
-            $payload['faqs'] = json_encode($d['faqs']);
-        }
 
         return $payload;
     }
